@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UX/UI Refresher — Suzan's study guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF9F5; --surface:#FFFFFF; --soft:#F0EEE6; --ink:#141413; --muted:#5E5D59; --faint:#87867F;
+  --rule:#E3E1D8; --accent:#D97757; --accent-ink:#A84E31; --accent-soft:#F6E3DA;
+  --ok:#3F7D4E; --ok-soft:#E3EFE3; --bad:#B0413E; --bad-soft:#F6E1DF;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans:"Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:14px; --side:272px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--sans);}
+a{color:var(--accent-ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(46px,7vw,84px)}
+h2{font-size:clamp(36px,5vw,54px);margin-bottom:.35em}
+h3{font-size:clamp(25px,3vw,31px);margin:2.2em 0 .5em}
+h4{font:600 15px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:2em 0 .7em}
+p{margin:0 0 1em} ul,ol{padding-left:1.25em;margin:0 0 1.1em} li{margin:.28em 0}
+em.serif,.serif{font-family:var(--serif);font-style:italic;font-size:1.12em}
+small,.small{font-size:14px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--rule);margin:3em 0}
+code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:6px}
+.wrap{display:grid;grid-template-columns:var(--side) minmax(0,1fr);max-width:1240px;margin:0 auto}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:36px 22px 36px 28px;border-right:1px solid var(--rule)}
+.brand{font-family:var(--serif);font-size:27px;line-height:1.05;margin-bottom:6px}
+.brand span{color:var(--accent)}
+.side .small{display:block;margin-bottom:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{margin:0}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.toc a:hover{background:var(--soft)}
+.toc a.active{background:var(--accent-soft)}
+.toc .n{font:12px var(--sans);color:var(--faint);min-width:18px}
+.toc .done-dot{margin-left:auto;width:8px;height:8px;border-radius:50%;border:1px solid var(--rule);flex:none;align-self:center}
+.toc .done-dot.on{background:var(--ok);border-color:var(--ok)}
+.prog{margin:26px 0 8px}
+.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.prog p{font-size:13px;color:var(--muted);margin:8px 0 0}
+.mtoc{display:none}
+/* main */
+main{padding:64px clamp(18px,6vw,88px) 120px;min-width:0}
+.col{max-width:780px}
+section.chap{padding:72px 0 32px;border-top:1px solid var(--rule)}
+section.chap:first-of-type{border-top:0}
+.eyebrow{font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:14px;display:block}
+.lede{font-size:20px;line-height:1.55;color:var(--muted);max-width:660px}
+.hero{padding-bottom:40px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.pill{font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:5px 12px;background:var(--surface);color:var(--muted)}
+.pill.acc{border-color:var(--accent);color:var(--accent-ink)}
+.done-toggle{display:inline-flex;align-items:center;gap:10px;margin:8px 0 24px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none;border:1px solid var(--rule);border-radius:99px;padding:6px 14px 6px 10px;background:var(--surface)}
+.done-toggle input{accent-color:var(--ok);width:16px;height:16px;margin:0}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 26px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:20px 20px 16px}
+.card h5{font:600 16px/1.3 var(--sans);margin:0 0 6px}
+.card p,.card li{font-size:15px;color:var(--muted)} .card p:last-child,.card ul:last-child{margin-bottom:0}
+.card .big{font-family:var(--serif);font-size:38px;line-height:1;color:var(--ink);margin:4px 0 8px;display:block}
+.note{border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0;font-size:15.5px}
+.note b:first-child{color:var(--accent-ink)}
+.est{display:inline-block;font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:2px 7px;vertical-align:2px}
+/* tables */
+.tbl{overflow-x:auto;margin:16px 0 26px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+/* details */
+details{border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);margin:10px 0}
+summary{cursor:pointer;list-style:none;padding:15px 48px 15px 18px;font-weight:600;position:relative;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+summary .sub{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+details>.in{padding:0 18px 16px;font-size:15.5px}
+details>.in>*:last-child{margin-bottom:0}
+details.q summary{font-weight:500}
+details.q summary .qn{color:var(--accent-ink);font-weight:600;margin-right:6px}
+/* flashcards */
+.fc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.btn{font:500 14px var(--sans);border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{background:#2c2c2a}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fc{all:unset;box-sizing:border-box;cursor:pointer;min-height:170px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:8px;transition:background .2s,border-color .2s}
+.fc:hover{border-color:var(--faint)}
+.fc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fc .tag{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.fc .front{font-family:var(--serif);font-size:27px;line-height:1.1}
+.fc .back{display:none;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.fc .back b{display:block;margin-top:6px;font-size:13px;color:var(--accent-ink);font-weight:600}
+.fc .hint{margin-top:auto;font-size:12px;color:var(--faint)}
+.fc.flipped{background:var(--soft)}
+.fc.flipped .front{font-size:19px}
+.fc.flipped .back{display:block}
+.fc.flipped .hint{display:none}
+/* quiz */
+.quiz{border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);padding:22px;margin:22px 0}
+.quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-head h5{font-family:var(--serif);font-weight:400;font-size:27px;margin:0}
+.score{font-size:14px;color:var(--muted)}
+.qitem{padding:16px 0;border-top:1px solid var(--rule)}
+.qitem:first-of-type{border-top:0}
+.qtext{font-weight:600;margin-bottom:10px}
+.qtext .qn{color:var(--accent-ink);margin-right:4px}
+.opts{display:grid;gap:8px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.4;background:var(--bg)}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.right::before{content:"✓  ";color:var(--ok);font-weight:700}
+.opt.wrong::before{content:"✕  ";color:var(--bad);font-weight:700}
+.expl{display:none;font-size:14.5px;color:var(--muted);margin-top:10px;padding:10px 14px;background:var(--soft);border-radius:10px}
+.expl.show{display:block}
+.quiz-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:14px;border-top:1px solid var(--rule)}
+.result{font-size:15px}
+/* checklist */
+.check{list-style:none;padding:0}
+.check li{margin:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:15.5px}
+.check input{accent-color:var(--accent);width:17px;height:17px;margin:3px 0 0;flex:none}
+.check input:checked+span{color:var(--faint);text-decoration:line-through}
+/* timeline / steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 24px}
+.steps>li{counter-increment:s;position:relative;padding:4px 0 16px 50px;margin:0;border-left:1px solid var(--rule);margin-left:15px}
+.steps>li::before{content:counter(s);position:absolute;left:-16px;top:0;width:31px;height:31px;border-radius:50%;background:var(--surface);border:1px solid var(--accent);color:var(--accent-ink);font:600 14px/29px var(--sans);text-align:center}
+.steps>li:last-child{border-left-color:transparent}
+.steps b{display:block}
+.timebar{display:flex;border-radius:10px;overflow:hidden;margin:14px 0 6px;font-size:12.5px;border:1px solid var(--rule)}
+.timebar div{padding:10px 8px;background:var(--surface);border-right:1px solid var(--rule);line-height:1.3}
+.timebar div:last-child{border-right:0}
+.timebar div:nth-child(odd){background:var(--soft)}
+.timebar b{display:block;font-size:13px}
+/* cheat sheet */
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.cheat .card{padding:16px}
+.cheat .card h5{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink)}
+.cheat .card li,.cheat .card p{font-size:13.5px;margin:.15em 0;color:var(--ink)}
+.cheat .card ul{padding-left:1.05em}
+.phr td:first-child{font-weight:600;white-space:nowrap}
+.sources{font-size:14px;color:var(--muted)}
+.sources li{margin:.4em 0}
+.prio{display:inline-block;min-width:26px;text-align:center;font:600 12px/22px var(--sans);border-radius:6px;background:var(--ink);color:var(--bg);margin-right:8px}
+.prio.p2{background:var(--accent)} .prio.p3{background:var(--faint)}
+.foot{margin-top:80px;padding-top:24px;border-top:1px solid var(--rule);font-size:13px;color:var(--faint)}
+.totop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink);display:none;align-items:center;justify-content:center;text-decoration:none;font-size:18px}
+.totop.show{display:flex}
+
+@media (max-width:920px){
+  html{scroll-padding-top:84px}
+  .wrap{display:block}
+  .side{display:none}
+  .mtoc{display:block;position:sticky;top:0;z-index:5;background:rgba(250,249,245,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+  .mtoc details{border:0;border-radius:0;background:transparent;margin:0}
+  .mtoc summary{padding:14px 52px 14px 16px;font-size:15px}
+  .mtoc summary .bar{margin-top:8px;max-width:260px}
+  .mtoc .toc{padding:0 10px 14px;max-height:65vh;overflow:auto}
+  main{padding:36px 16px 100px}
+  h3{margin-top:1.8em}
+  .lede{font-size:18px}
+  .quiz{padding:16px}
+  .timebar{flex-wrap:wrap}
+  .timebar div{flex:1 1 30%!important}
+}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--soft:#f4f4f4;--ink:#000;--muted:#333;--faint:#555;--accent-ink:#000;--rule:#ccc}
+  body{background:#fff;color:#000;font-size:11pt}
+  .side,.mtoc,.totop,.fc-tools,.quiz-foot,.done-toggle,.btn{display:none!important}
+  .wrap{display:block} main{padding:0} .col{max-width:none}
+  section.chap{page-break-before:always;padding-top:0;border:0}
+  section.chap:first-of-type{page-break-before:auto}
+  details,.card,.quiz,.tbl,.fc{break-inside:avoid;border-color:#bbb}
+  details>.in{display:block}
+  summary::after{display:none}
+  .fc{min-height:0}.fc .back{display:block}.fc .hint{display:none}.fc .front{font-size:16pt}
+  .expl{display:block;background:#fff;border:1px dashed #aaa}
+  .quiz .opt[data-c="1"]{font-weight:700;text-decoration:underline}
+  a{color:#000}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8.5pt;word-break:break-all}
+  .prio{border:1px solid #000;background:#fff!important;color:#000}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="mtoc">
+  <details id="mtoc">
+    <summary>Contents <span class="small" id="mprogtxt"></span><div class="bar"><i id="mbar"></i></div></summary>
+    <ul class="toc" data-toc></ul>
+  </details>
+</div>
+
+<div class="wrap">
+<aside class="side" aria-label="Table of contents">
+  <div class="brand">UX/UI <span>refresher</span></div>
+  <span class="small">Private study guide · Suzan · Nov 2026</span>
+  <nav><ul class="toc" data-toc></ul></nav>
+  <div class="prog"><div class="bar"><i id="bar"></i></div><p id="progtxt">0 of 8 sections done</p></div>
+</aside>
+
+<main>
+<div class="col">
+
+<header class="hero" id="top">
+  <span class="eyebrow">Private · for revision only · not for publishing</span>
+  <h1>Ready for your <em>first</em> UX/UI job.</h1>
+  <p class="lede" style="margin-top:22px">Everything you learned at CMD, refreshed and pointed at one goal: landing a junior UX/UI role in the Netherlands in 2026. Read a section, do the quiz, tick it off. Your progress is saved in this browser.</p>
+  <div class="meta">
+    <span class="pill acc">8 sections</span><span class="pill">~4 hours to read</span><span class="pill">30 flashcards</span><span class="pill">6 quizzes</span><span class="pill">34 interview questions</span>
+  </div>
+  <div class="note" style="margin-top:30px"><b>How to use this.</b> Day 1: sections 1 and 6 (market + your portfolio). Day 2: sections 2–4. Day 3: section 5. Before every interview: section 7, then the self-test in section 8. Facts and figures were checked on <b>27 November 2026</b>; anything marked <span class="est">estimate</span> is my best reading of several sources, not an official number.</div>
+</header>
+
+<!-- ============ 1 MARKET ============ -->
+<section class="chap" id="s1" data-title="The Dutch job market">
+<span class="eyebrow">Section 1</span>
+<h2>The Dutch UX/UI job market</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s1"> I've studied this section</label>
+<p class="lede">The short version: the market for juniors is tight, but not closed. Seniors and generalists are being hired faster than starters, so your job is to look less like "a student" and more like "a designer who already delivers".</p>
+
+<div class="cards">
+  <div class="card"><h5>Entry level is hard</h5><p>NN/g's <i>State of UX 2026</i> (Jan 2026) says entry-level roles remain scarce and competitive, while senior and generalist roles recover faster.</p></div>
+  <div class="card"><h5>Accessibility is now law</h5><p>Since 28 June 2025 most consumer websites and apps in the EU must be accessible. That created real demand for designers who understand WCAG.</p></div>
+  <div class="card"><h5>Dutch is an advantage</h5><p>You speak Dutch, English and Arabic. Government, insurers, healthcare and regional employers often require Dutch; many juniors from abroad can't apply there.</p></div>
+</div>
+
+<h3>Who hires juniors</h3>
+<p>Think in five kinds of employer. Each one wants a slightly different story from you.</p>
+<div class="tbl"><table>
+<tr><th>Type</th><th>Examples (illustrative)</th><th>What they value</th><th>Your angle</th></tr>
+<tr><td><b>Digital agencies</b></td><td>Small and mid-size agencies in Amsterdam, Utrecht, Rotterdam, Arnhem-Nijmegen, Eindhoven</td><td>Speed, variety, client presentation, UI polish, Figma fluency</td><td>Four very different projects; you can present to clients (Antea co-creation, VGZ playback)</td></tr>
+<tr><td><b>Scale-ups &amp; product companies</b></td><td>E-commerce, fintech, SaaS, mobility; often English-speaking</td><td>Product thinking, metrics, working with developers, shipping</td><td>HTML/CSS/JS knowledge, "Scripting for Designers" minor</td></tr>
+<tr><td><b>Banks &amp; insurers</b></td><td>Achmea brands (incl. Centraal Beheer), ING, Rabobank, ABN AMRO, a.s.r., VGZ, Zilveren Kruis</td><td>Design systems, accessibility, research, compliance, traineeships</td><td>Your Centraal Beheer shadowing internship + VGZ project = you know the sector</td></tr>
+<tr><td><b>Government &amp; semi-public</b></td><td>Ministries and agencies (e.g. DUO, Rijkswaterstaat, UWV, Belastingdienst), municipalities, provinces, NS</td><td>Accessibility (legally required), plain language, Dutch, research with diverse users</td><td>PolsSignaal (accessibility, NS), VGZ (65+), your own experience as a newcomer</td></tr>
+<tr><td><b>Healthcare</b></td><td>Hospitals, health-tech companies, care software, health insurers</td><td>Empathy, research with vulnerable users, accessibility, privacy</td><td>VGZ (65+), PolsSignaal (deaf travellers)</td></tr>
+</table></div>
+<p class="small">Names are examples of organisations that employ UX designers in the Netherlands, not a claim that they are hiring right now. Check their career pages.</p>
+
+<h3>Job titles you'll see</h3>
+<div class="cards">
+  <div class="card"><h5>English</h5><ul><li>UX Designer / UI Designer / UX/UI Designer</li><li>Product Designer (often UX+UI+metrics)</li><li>Interaction Designer</li><li>UX Researcher</li><li>Service Designer</li><li>Content Designer / UX Writer</li><li>Visual Designer</li><li>Design System Designer</li></ul></div>
+  <div class="card"><h5>Dutch</h5><ul><li>UX-ontwerper / Interactieontwerper</li><li>UX-onderzoeker / Gebruikersonderzoeker</li><li>Ontwerper digitale dienstverlening</li><li>Visueel ontwerper</li><li>Medewerker UX / Webredacteur (content)</li><li>Toegankelijkheidsspecialist</li></ul></div>
+  <div class="card"><h5>Levels</h5><ul><li><b>Junior</b>: 0–2 yrs, works with guidance</li><li><b>Medior</b>: 2–5 yrs, owns features alone</li><li><b>Senior</b>: 5+ yrs, owns problems, coaches</li><li><b>Traineeship</b>: 1–2 yr programme, rotating teams (banks, government)</li></ul></div>
+</div>
+<div class="note"><b>Tip.</b> Search for "Product Designer" and "Interactieontwerper" too, not only "UX/UI". Many junior-friendly roles hide under those names. Also apply to roles asking for "1–3 years": in NL, an internship of 5 months plus a graduation project counts for something, and the list is often a wish list.</div>
+
+<h3>Salary ranges</h3>
+<p>Dutch salaries are usually discussed <b>gross per month</b> (bruto per maand), for 36–40 hours, <b>excluding</b> 8% holiday pay (vakantiegeld) and sometimes a 13th month. Reliable junior-only figures are rare, so here is my combined reading:</p>
+<div class="tbl"><table>
+<tr><th>Level</th><th>Gross / month (full-time)</th><th>Gross / year incl. 8% holiday pay</th></tr>
+<tr><td>Junior (0–2 yrs)</td><td>€2,900 – €3,800 <span class="est">estimate</span></td><td>≈ €37k – €49k</td></tr>
+<tr><td>Medior (2–5 yrs)</td><td>€3,800 – €5,000 <span class="est">estimate</span></td><td>≈ €49k – €65k</td></tr>
+<tr><td>Government, scale 10 (often medior)</td><td>€3,496 – €5,535 (min–max of scale)</td><td>plus end-of-year bonus and IKB budget</td></tr>
+</table></div>
+<p class="small">Based on: a UX/UI vacancy in Nijmegen advertised at €3,200–3,800/month (seen via Jooble); Payscale's 2026 average for "UX Designer" in NL of about €34.8k/year with a €27k–€55k spread (Payscale skews low and mixes levels); a senior UX/product vacancy at €4,867–€6,679/month (Magnet.me); and third-party tables for the CAO Rijk 2026 scale 10 (salaristabel.nl — check the official table on caorijk.nl, as figures rose 2.7% on 1 July 2026). Junior roles in government are often scale 8–9.</p>
+<div class="note"><b>For negotiation.</b> Name a range, not a number: "Op basis van wat ik zie voor junior UX-functies denk ik aan €3.200 tot €3.600 bruto per maand, maar ik kijk naar het totale pakket." Ask about: training budget, laptop, travel allowance (reiskostenvergoeding), pension, hybrid working, and whether the first contract is a year contract.</div>
+
+<h3>Dutch language expectations</h3>
+<ul>
+<li><b>Government, municipalities, healthcare, insurers, regional companies:</b> Dutch at B2/C1 is usually required. Interviews will be in Dutch. Your Dutch is a real advantage here — say so.</li>
+<li><b>Scale-ups and international tech in Amsterdam:</b> English is the working language; Dutch is "nice to have".</li>
+<li><b>Agencies:</b> mixed. Clients are often Dutch, so presenting in Dutch matters.</li>
+<li>Use your three languages as a design skill, not just a CV line: you notice where translations, tone (u/jij) and cultural assumptions break an interface. Your VGZ IA analysis found exactly this (inconsistent u/jij).</li>
+</ul>
+
+<h3>Accessibility law: what you must know</h3>
+<p>Interviewers in NL increasingly ask about this. Know these four things:</p>
+<details><summary>1. European Accessibility Act (EAA) — since 28 June 2025<span class="sub">The big one for private companies</span></summary><div class="in">
+<p>The EAA is an EU directive. The Netherlands put it into Dutch law with an implementation act that took effect on <b>28 June 2025</b>. It covers products and services such as e-commerce (web shops), banking services, e-books, transport ticketing and electronic communication. Websites and apps for these services must be accessible.</p>
+<ul><li><b>Who checks:</b> the ACM (Authority for Consumers &amp; Markets) for e-commerce and electronic communications; the AFM for online financial services (e.g. online banking).</li>
+<li><b>Reality check:</b> in its 2025 check of large online stores, the ACM found that <b>61% of the largest Dutch web shops were not accessible</b>. That's your argument for why companies need you.</li>
+<li><b>Standard in practice:</b> the harmonised standard EN 301 549, which contains WCAG at level AA.</li>
+<li>Micro-enterprises (fewer than 10 people and under €2M turnover) providing services are exempt.</li></ul>
+</div></details>
+<details><summary>2. Government: the "Besluit digitale toegankelijkheid overheid"<span class="sub">Rules for public bodies since 2018</span></summary><div class="in">
+<p>Since 1 July 2018 Dutch government bodies must make websites and apps accessible according to EN 301 549 (which includes WCAG 2.1 level AA). They must publish an <b>accessibility statement</b> (toegankelijkheidsverklaring) with a status from A (fully compliant) to E. The register and guidance live on <a href="https://www.digitoegankelijk.nl" target="_blank" rel="noopener">digitoegankelijk.nl</a>. A new model accessibility statement applies from 1 October 2026 (Staatscourant 2026-515).</p>
+</div></details>
+<details><summary>3. WCAG 2.2 — the current W3C standard<span class="sub">Published October 2023</span></summary><div class="in">
+<p>WCAG 2.2 adds nine success criteria to 2.1 (and removes 4.1.1 Parsing). Dutch law still points to EN 301 549 (WCAG 2.1 AA), but WCAG 2.2 AA is the direction of travel and what good teams design for. The new ones designers must know:</p>
+<ul>
+<li><b>2.4.11 Focus Not Obscured (AA):</b> a focused element may not be completely hidden by a sticky header, cookie banner or chat widget.</li>
+<li><b>2.5.7 Dragging Movements (AA):</b> anything you can drag must also work with a simple tap/click (e.g. arrows next to a slider).</li>
+<li><b>2.5.8 Target Size Minimum (AA):</b> click/tap targets at least 24×24 CSS px (or enough spacing). Aim for 44×44 anyway.</li>
+<li><b>3.2.6 Consistent Help (A):</b> help options (contact, chat) in the same place on every page.</li>
+<li><b>3.3.7 Redundant Entry (A):</b> don't make people type the same info twice in one process.</li>
+<li><b>3.3.8 Accessible Authentication (AA):</b> no puzzles or memory tests to log in; allow paste and password managers.</li>
+<li>AAA additions: 2.4.12, 2.4.13 Focus Appearance, 3.3.9.</li>
+</ul>
+</div></details>
+<details><summary>4. How to talk about it in an interview<span class="sub">A 30-second answer</span></summary><div class="in">
+<p>"Since June 2025 the European Accessibility Act applies in the Netherlands, so most consumer-facing digital services must meet EN 301 549, which means WCAG AA. I design to WCAG 2.2 AA from the start: contrast, focus states, target size, clear errors and labels. In PolsSignaal I designed for deaf and hard-of-hearing travellers, so I learned to never rely on one sense — every alert there is both haptic and visual."</p>
+</div></details>
+
+<h3>Where vacancies are posted</h3>
+<div class="cards">
+  <div class="card"><h5>General</h5><ul><li>LinkedIn Jobs (most design roles)</li><li>Indeed.nl</li><li>Werkzoeken.nl, Nationale Vacaturebank</li></ul></div>
+  <div class="card"><h5>Starters</h5><ul><li>Magnet.me (students &amp; graduates)</li><li>Traineeships: Rijkstraineeprogramma, bank &amp; insurer programmes</li><li>HAN alumni network / career service</li></ul></div>
+  <div class="card"><h5>Public sector</h5><ul><li>werkenvoornederland.nl (national government)</li><li>Municipality and province career pages</li><li>werkenvoor[organisation].nl sites</li></ul></div>
+  <div class="card"><h5>Hidden market</h5><ul><li>Company career pages directly</li><li>Recruitment agencies (Randstad, Yacht, specialist design recruiters)</li><li>Meetups, design events, your Antea/Centraal Beheer contacts</li></ul></div>
+</div>
+<div class="note"><b>Most underrated move:</b> message designers (not recruiters) at companies you like: "Ik ben net afgestudeerd en heb bewondering voor jullie werk aan X. Zou je 15 minuten hebben voor een koffie (online is ook prima)? Ik wil graag leren hoe jullie team werkt." Dutch people respond well to a direct, modest, specific question.</div>
+
+<h3>AI in hiring and in the work</h3>
+<ul>
+<li><b>In hiring:</b> many companies use applicant tracking systems (ATS) that filter on keywords. Mirror the words in the vacancy (e.g. "usability testing", "design system", "WCAG") in your CV. Some use AI to pre-screen; a clear, plain PDF CV works best.</li>
+<li><b>In portfolios:</b> reviewers know AI can generate polished screens in minutes. That makes <i>process, judgement and evidence</i> worth more than pretty mockups. Your case studies are process-heavy — that's good.</li>
+<li><b>In interviews:</b> expect "How do you use AI in your work?" Have a concrete, honest answer (see section 5).</li>
+<li><b>In the work:</b> NN/g notes that trust is a major design problem for AI experiences in 2026, and that "AI design" has split into several different jobs. Teams want designers who can design AI features well, not just use AI tools.</li>
+<li><b>EU AI Act:</b> if you design AI features in the EU, transparency rules apply (e.g. users must know they're talking to an AI). Check the current timeline — parts are being phased in through 2026–2027.</li>
+</ul>
+
+<h3>Dutch workplace culture</h3>
+<div class="cards">
+  <div class="card"><h5>Direct feedback</h5><p>"Dit werkt niet" is about the design, not you. Respond with curiosity: "Wat zie je precies?" Giving direct, specific feedback back is expected too — silence reads as agreement.</p></div>
+  <div class="card"><h5>Consensus &amp; polderen</h5><p>Decisions are made together, often slowly, through overleg (consultation). Once agreed, everyone executes. Share your view <i>before</i> the meeting where it's decided.</p></div>
+  <div class="card"><h5>Flat hierarchy</h5><p>Juniors are expected to have an opinion and to ask "why?". You can disagree with a manager — politely and with arguments.</p></div>
+  <div class="card"><h5>Planning &amp; balance</h5><p>Agendas, punctuality and work-life balance are taken seriously. Leaving at 17:30 is normal. Being late to a meeting is not.</p></div>
+</div>
+<p>Your About page quote — "I don't need to know the answer right away. First I want to understand what the right question is." — fits Dutch culture very well. Use it.</p>
+
+<div class="quiz" data-quiz="q1"></div>
+
+<h4>Sources checked (27 Nov 2026)</h4>
+<ul class="sources">
+<li>Nielsen Norman Group, <a href="https://www.nngroup.com/articles/state-of-ux-2026/" target="_blank" rel="noopener">State of UX in 2026</a> (Jan 2026) — read via its summary and secondary write-ups.</li>
+<li>ACM, <a href="https://www.acm.nl/en/publications/acm-majority-large-online-stores-are-not-accessible-customers-disabilities" target="_blank" rel="noopener">Majority of large online stores are not accessible</a> and <a href="https://www.acm.nl/en/publications/acm-calls-businesses-prepare-themselves-new-rules-regarding-accessibility-websites-and-apps" target="_blank" rel="noopener">ACM calls businesses to prepare for new accessibility rules</a>.</li>
+<li>Business.gov.nl, <a href="https://business.gov.nl/amendment/european-accessibility-act-products-services" target="_blank" rel="noopener">European Accessibility Act for products and services</a>; ICTRecht, <a href="https://www.ictrecht.nl/en/blog/het-is-zover-de-eaa-is-van-toepassing" target="_blank" rel="noopener">The EAA now applies</a>.</li>
+<li>AFM, <a href="https://www.afm.nl/en/consumenten/themas/toegankelijke-online-dienstverlening" target="_blank" rel="noopener">Accessible online financial services</a>.</li>
+<li>Staatsblad 2018-141, <a href="https://zoek.officielebekendmakingen.nl/stb-2018-141.html" target="_blank" rel="noopener">Tijdelijk besluit digitale toegankelijkheid overheid</a>; <a href="https://zoek.officielebekendmakingen.nl/stcrt-2026-515.pdf" target="_blank" rel="noopener">Staatscourant 2026-515</a> (model accessibility statement); <a href="https://www.digitoegankelijk.nl" target="_blank" rel="noopener">digitoegankelijk.nl</a>.</li>
+<li>W3C, <a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/" target="_blank" rel="noopener">What's New in WCAG 2.2</a>.</li>
+<li>Salary: <a href="https://www.payscale.com/research/NL/Job=User_Experience_Designer/Salary" target="_blank" rel="noopener">Payscale NL UX Designer</a>; <a href="https://nl.jooble.org/vacatures-ux-designer" target="_blank" rel="noopener">Jooble UX vacancies</a>; <a href="https://magnet.me/nl-NL/vacature/1057876/senior-ux---product-designer" target="_blank" rel="noopener">Magnet.me vacancy example</a>; <a href="https://salaristabel.nl/salarisschalen/overheid/rijksoverheid" target="_blank" rel="noopener">salaristabel.nl Rijksoverheid</a>; <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/04/30/27-loonstijging-voor-rijksambtenaren-in-2026" target="_blank" rel="noopener">Rijksoverheid: 2.7% raise in 2026</a>.</li>
+<li>Culture: <a href="https://www.expatica.com/nl/working/employment-basics/dutch-business-culture-102490" target="_blank" rel="noopener">Expatica, Dutch business culture</a>; <a href="https://www.iamexpat.nl/career/employment-news/decoding-dutch-workplace-4-rules-every-expat-needs-know" target="_blank" rel="noopener">IamExpat, Decoding the Dutch workplace</a>; <a href="https://undutchables.nl/about-us/blog/how-decision-making-works-in-dutch-companies" target="_blank" rel="noopener">Undutchables, How decision-making works in Dutch companies</a> (expat guides — broad impressions, not research).</li>
+</ul>
+</section>
+
+<!-- ============ 2 UX ============ -->
+<section class="chap" id="s2" data-title="UX fundamentals">
+<span class="eyebrow">Section 2</span>
+<h2>UX fundamentals refresher</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s2"> I've studied this section</label>
+<p class="lede">You know most of this from CMD. The goal here is to be able to explain each method in two sentences, say <i>when</i> you'd use it, and name its weakness. That's exactly what interviewers probe.</p>
+
+<h3>Research methods</h3>
+<p>The two questions that pick a method: <b>do I need to know what people do, or what they say?</b> and <b>do I need to explore (qualitative) or measure (quantitative)?</b></p>
+<div class="tbl"><table>
+<tr><th>Method</th><th>Use when</th><th>Watch out for</th><th>How many</th></tr>
+<tr><td><b>Interviews</b></td><td>Exploring needs, motivations, context. Early in a project.</td><td>People say ≠ people do. Leading questions. Ask about past behaviour ("Last time you…") not hypotheticals.</td><td>5–8 per user group, until patterns repeat</td></tr>
+<tr><td><b>Observation / contextual inquiry</b></td><td>Seeing real behaviour in context. Finding workarounds.</td><td>Your presence changes behaviour. Time-consuming.</td><td>2–5 sessions</td></tr>
+<tr><td><b>Surveys</b></td><td>Measuring how common something is. Validating patterns from interviews.</td><td>Bad questions = bad data. Sampling bias. Not for "why".</td><td>100+ for meaningful percentages</td></tr>
+<tr><td><b>Usability testing</b></td><td>Finding where a design fails. Any fidelity, from paper to live.</td><td>Testing with the wrong people; helping too much; asking "do you like it?"</td><td>~5 per round finds most big issues (Nielsen); test, fix, repeat</td></tr>
+<tr><td><b>Card sorting</b></td><td>Designing navigation/IA: how do users group content? Open (users name groups) or closed (you give groups).</td><td>Shows mental models, not whether people can find things.</td><td>15–30 (online)</td></tr>
+<tr><td><b>Tree testing</b></td><td>Checking if people can find items in a navigation structure, without visual design.</td><td>Only tests labels and structure, not the UI.</td><td>30–50 (online)</td></tr>
+<tr><td><b>Diary studies</b></td><td>Behaviour over time: habits, routines, rare events (e.g. exercising over weeks — VGZ!).</td><td>Drop-out; effort for participants. Needs reminders and incentives.</td><td>10–15 over 1–4 weeks</td></tr>
+<tr><td><b>A/B testing</b></td><td>Choosing between two live versions on one metric.</td><td>Needs lots of traffic; tells you <i>what</i> wins, not <i>why</i>.</td><td>Thousands of users</td></tr>
+<tr><td><b>Desk research</b></td><td>Learning from existing knowledge, competitors, analytics, support tickets.</td><td>Other contexts may not transfer.</td><td>—</td></tr>
+</table></div>
+<div class="note"><b>Triangulation</b> = combining methods so their weaknesses cancel out. You did this at Antea (interviews + observation + desk research). Use that exact word in interviews; it signals research maturity.</div>
+
+<details><summary>Good interview questions — a quick template</summary><div class="in">
+<ol>
+<li>Warm-up: "Kun je iets over jezelf en je werk vertellen?"</li>
+<li>Past behaviour: "Vertel eens over de laatste keer dat je… Wat gebeurde er toen?"</li>
+<li>Dig deeper: "Waarom?" "Wat bedoel je met…?" "Kun je een voorbeeld geven?" (5× why, but softly)</li>
+<li>Pain points: "Wat vond je daar lastig?" "Wat heb je toen gedaan?"</li>
+<li>Wrap-up: "Is er iets wat ik niet heb gevraagd maar wel belangrijk is?"</li>
+</ol>
+<p>Avoid: "Would you use…?", "Do you like…?", "Wouldn't it be easier if…?" (leading).</p>
+</div></details>
+<details><summary>Running a usability test — the steps</summary><div class="in">
+<ol>
+<li>Write research questions (what do we want to learn?) and success criteria.</li>
+<li>Write 4–6 realistic task scenarios ("You just got an invitation… find out what your role is").</li>
+<li>Recruit people who match the target group; plan a pilot test.</li>
+<li>Think-aloud protocol; don't help; neutral prompts ("What are you thinking now?").</li>
+<li>Measure: task success, errors, time, and a questionnaire (SUS or SEQ).</li>
+<li>Analyse: list issues, rate severity (critical / serious / minor), link each to a design change.</li>
+<li>Report: top findings + recommendations + what you changed. Show before/after.</li>
+</ol>
+</div></details>
+
+<h3>Synthesis: from data to insight</h3>
+<div class="cards">
+  <div class="card"><h5>Affinity mapping</h5><p>Write each observation on a sticky, cluster bottom-up, name the clusters, look for patterns and tensions. Result: themes → insights → opportunity areas.</p></div>
+  <div class="card"><h5>Personas</h5><p>A fictional but research-based archetype: goals, behaviours, frustrations, context. Good for alignment. Weak if made up or based on demographics only.</p></div>
+  <div class="card"><h5>Customer journey map</h5><p>Phases × actions, thoughts, emotions, touchpoints, pain points, opportunities. Great for services (Antea: before / during / after!).</p></div>
+  <div class="card"><h5>Empathy map</h5><p>Says / Thinks / Does / Feels. Quick, team-friendly, used in Bakkerijmuseum.</p></div>
+  <div class="card"><h5>Jobs To Be Done (JTBD)</h5><p>People "hire" a product to make progress in a situation. Format: <i>When [situation], I want to [motivation], so I can [outcome].</i> Focuses on the goal, not the person.</p></div>
+  <div class="card"><h5>How Might We</h5><p>Turn an insight into an open design question: "HMW prepare new participants without using session time?"</p></div>
+</div>
+<p><b>Insight vs. finding:</b> a <i>finding</i> is what you saw ("onboarding took 25 min"). An <i>insight</i> explains why and what it means ("new participants arrive without context, so the session's first half hour goes to explanation instead of the challenge"). Interviewers love it when you can make that distinction.</p>
+
+<h3>Frameworks</h3>
+<div class="tbl"><table>
+<tr><th>Framework</th><th>Phases</th><th>Best for</th></tr>
+<tr><td><b>Double Diamond</b> (UK Design Council, 2005)</td><td>Discover → Define → Develop → Deliver (diverge, converge, diverge, converge)</td><td>Open problems where you must first find the right problem. You used it at Antea.</td></tr>
+<tr><td><b>Design Thinking</b> (Stanford d.school)</td><td>Empathize → Define → Ideate → Prototype → Test (iterative, not linear)</td><td>Human-centred innovation; teaching teams. Used in Bakkerijmuseum.</td></tr>
+<tr><td><b>IBM Enterprise Design Thinking — The Loop</b></td><td>Observe → Reflect → Make, continuously. Plus "Hills" (goals), "Playbacks" (alignment) and "Sponsor users".</td><td>Large organisations, complex products, many stakeholders. Used at VGZ (you had playbacks!).</td></tr>
+<tr><td><b>Lean UX</b> (Gothelf &amp; Seiden)</td><td>Think → Make → Check. Write assumptions as hypotheses, build the smallest test (MVP), measure, learn.</td><td>Agile product teams shipping often.</td></tr>
+<tr><td><b>Design Sprint</b> (Google Ventures)</td><td>5 days: Map, Sketch, Decide, Prototype, Test.</td><td>Big question, fast answer. The Design Spurt is a one-day version.</td></tr>
+</table></div>
+<div class="note"><b>Interview tip.</b> Never say "I followed the Double Diamond" as if the framework did the work. Say why you chose it and where you broke from it: "The brief was open, so I needed a divergent research phase first; in practice I looped back to Define after the co-creation session."</div>
+
+<h3>UX metrics</h3>
+<div class="cards">
+  <div class="card"><h5>SUS</h5><span class="big">68</span><p>System Usability Scale: 10 statements, 1–5 scale, converted to a 0–100 score. 68 is about average; above 80 is good. It's not a percentage.</p></div>
+  <div class="card"><h5>Task success</h5><span class="big">%</span><p>Share of participants who complete a task (binary or with partial credit). The most important usability metric.</p></div>
+  <div class="card"><h5>Time on task</h5><span class="big">s</span><p>How long a task takes. Compare versions or against a benchmark. Use the median or geometric mean; small samples are noisy.</p></div>
+  <div class="card"><h5>NPS</h5><span class="big">−100…100</span><p>"How likely are you to recommend…" 0–10. % promoters (9–10) minus % detractors (0–6). Loyalty, not usability. Criticised but common in NL banks/insurers.</p></div>
+  <div class="card"><h5>CES</h5><span class="big">1–7</span><p>Customer Effort Score: "How easy was it to…?" Good for support and service flows.</p></div>
+  <div class="card"><h5>SEQ</h5><span class="big">1–7</span><p>Single Ease Question after each task: "How easy or difficult was this task?" Quick and useful.</p></div>
+</div>
+<p><b>Google's HEART framework</b> picks metrics per goal:</p>
+<div class="tbl"><table>
+<tr><th>Letter</th><th>Meaning</th><th>Example metric (VGZ app)</th></tr>
+<tr><td>H — Happiness</td><td>Attitude, satisfaction</td><td>SUS or rating after a programme</td></tr>
+<tr><td>E — Engagement</td><td>How much / how often</td><td>Exercises done per week</td></tr>
+<tr><td>A — Adoption</td><td>New users of a feature</td><td>% who set a personal goal in week 1</td></tr>
+<tr><td>R — Retention</td><td>Users who come back</td><td>% still active after 8 weeks</td></tr>
+<tr><td>T — Task success</td><td>Efficiency, effectiveness, errors</td><td>% who finish onboarding without help</td></tr>
+</table></div>
+<p>For each, define <b>Goals → Signals → Metrics</b>. Being able to do this on a whiteboard is a strong junior skill — it shows you think about outcomes, which section 6 says your portfolio needs more of.</p>
+
+<div class="quiz" data-quiz="q2"></div>
+</section>
+
+<!-- ============ 3 UI ============ -->
+<section class="chap" id="s3" data-title="UI fundamentals">
+<span class="eyebrow">Section 3</span>
+<h2>UI fundamentals</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s3"> I've studied this section</label>
+<p class="lede">Good UI is mostly decisions about hierarchy, spacing and consistency. Learn the rules well enough that you can explain every pixel in a portfolio review.</p>
+
+<h3>Visual hierarchy</h3>
+<p>Hierarchy tells people what to look at first, second and third. Tools, roughly from strongest to weakest: <b>size → colour/contrast → weight → position → spacing → shape</b>. Squint test: blur your eyes — can you still see the main action?</p>
+<ul><li>One primary action per screen (PolsSignaal: the track number is biggest, because it's the only thing that matters).</li>
+<li>Reading patterns: F-pattern for text-heavy pages, Z-pattern for sparse landing pages.</li>
+<li>Group related things, separate unrelated things (proximity).</li></ul>
+
+<h3>Grids &amp; spacing</h3>
+<div class="cards">
+  <div class="card"><h5>8-point system</h5><p>All spacing and sizes in multiples of 8 (4 for small details): 4, 8, 16, 24, 32, 48, 64. Fewer decisions, more consistency, easy handoff.</p></div>
+  <div class="card"><h5>Column grids</h5><p>Mobile 4 columns, tablet 8, desktop 12. Gutters 16–24 px. Margins 16 px on phones.</p></div>
+  <div class="card"><h5>Internal ≤ external</h5><p>Space inside a group should be smaller than the space between groups. Otherwise grouping breaks.</p></div>
+</div>
+
+<h3>Typography</h3>
+<ul>
+<li><b>Type scale:</b> pick a ratio (e.g. 1.25) and use only those sizes. Body 16–18 px on web; never under 16 px for long text. On watchOS you used SF Compact with 15–32 pt — good.</li>
+<li><b>Line length:</b> 45–75 characters. <b>Line height:</b> ~1.5 for body, ~1.1–1.2 for headings.</li>
+<li><b>Limit:</b> 1–2 families, 2–3 weights. Pair a display font with a neutral sans (like this page: Instrument Serif + Inter Tight).</li>
+<li>Left-align body text. Avoid all-caps for long text. Use real hierarchy, not just bold.</li>
+<li>For older users (VGZ, 65+): bigger base size, more contrast, generous line height, no light weights.</li>
+</ul>
+
+<h3>Colour &amp; contrast</h3>
+<div class="tbl"><table>
+<tr><th>What</th><th>WCAG AA minimum</th></tr>
+<tr><td>Normal text</td><td>4.5 : 1</td></tr>
+<tr><td>Large text (≥ 24 px, or ≥ 18.66 px bold)</td><td>3 : 1</td></tr>
+<tr><td>UI components &amp; graphics (borders, icons, focus rings)</td><td>3 : 1</td></tr>
+</table></div>
+<ul>
+<li><b>60-30-10</b> rule: 60% neutral, 30% secondary, 10% accent.</li>
+<li>Never use colour as the only signal (1.4.1). PolsSignaal uses red/yellow/green borders — make sure there's also an icon or text, because red-green colour blindness affects about 1 in 12 men.</li>
+<li>Semantic colours: success, warning, error, info — each with text + icon.</li>
+<li>Tools: Figma contrast plugins (e.g. Stark), WebAIM Contrast Checker.</li>
+</ul>
+
+<h3>Gestalt principles</h3>
+<div class="cards">
+  <div class="card"><h5>Proximity</h5><p>Things close together look related.</p></div>
+  <div class="card"><h5>Similarity</h5><p>Things that look alike seem to belong together (all links the same colour).</p></div>
+  <div class="card"><h5>Common region</h5><p>Things inside the same border/card are a group.</p></div>
+  <div class="card"><h5>Continuity</h5><p>The eye follows lines and curves (carousels, timelines).</p></div>
+  <div class="card"><h5>Closure</h5><p>We complete incomplete shapes (icons, logos).</p></div>
+  <div class="card"><h5>Figure / ground</h5><p>We separate foreground from background (modals, overlays).</p></div>
+  <div class="card"><h5>Prägnanz (simplicity)</h5><p>We see the simplest possible shape.</p></div>
+  <div class="card"><h5>Uniform connectedness</h5><p>Connected things (lines, steps) feel more related than proximity alone.</p></div>
+</div>
+
+<h3>Design systems &amp; tokens</h3>
+<p>A design system = <b>foundations</b> (colour, type, spacing, grids, icons, motion) + <b>components</b> (buttons, inputs, cards) + <b>patterns</b> (forms, navigation, empty states) + <b>guidelines</b> (when and why) + <b>code</b>. Famous Dutch one to know: <a href="https://nldesignsystem.nl" target="_blank" rel="noopener">NL Design System</a> (shared by Dutch government organisations). You worked with the NS design system in PolsSignaal — mention it.</p>
+<div class="note"><b>Design tokens</b> are named values that connect design and code. Three layers:
+<br>1. <b>Primitive</b>: <code>blue-600 = #0063D3</code>
+<br>2. <b>Semantic</b>: <code>color-action-primary = blue-600</code>
+<br>3. <b>Component</b>: <code>button-primary-bg = color-action-primary</code>
+<br>Change the semantic layer and dark mode or a re-brand updates everywhere. In Figma these are <b>variables</b>.</div>
+
+<h3>Components &amp; states</h3>
+<p>Every interactive component needs these states designed, not just "default":</p>
+<div class="cards">
+  <div class="card"><h5>Interaction states</h5><ul><li>Default / rest</li><li>Hover (desktop)</li><li>Focus (keyboard — visible!)</li><li>Active / pressed</li><li>Disabled (use sparingly; explain why)</li><li>Selected / checked</li></ul></div>
+  <div class="card"><h5>Data states</h5><ul><li>Empty (first use, no results)</li><li>Loading (skeleton, spinner)</li><li>Partial</li><li>Error (what happened + how to fix)</li><li>Success / confirmation</li><li>Offline</li></ul></div>
+</div>
+<p>PolsSignaal already shows "Every situation gets its own screen" (cancelled, missed connection, no connection, error). That's a strength — point to it in interviews.</p>
+
+<h3>Figma — what you must be fluent in</h3>
+<details><summary>Auto layout</summary><div class="in"><p>Frames that resize with their content, like CSS flexbox. Direction (horizontal/vertical/wrap), gap, padding, alignment, and resizing: <b>hug contents</b>, <b>fill container</b>, <b>fixed</b>. Min/max width. Absolute position for badges. Everything in a component should be auto layout so it behaves like the real thing.</p></div></details>
+<details><summary>Components &amp; variants</summary><div class="in"><p>Main component → instances. <b>Variants</b> combine states into one component set (type=primary, state=hover, size=md). <b>Component properties</b>: boolean (show icon), text, instance swap. <b>Slots</b>-like flexibility via instance swap. Name layers properly — devs read them.</p></div></details>
+<details><summary>Variables &amp; modes</summary><div class="in"><p>Variables store colour, number, string and boolean values — your design tokens. Collections with <b>modes</b> (light/dark, brand A/B, mobile/desktop). Bind fills, spacing, radius and text to variables. Scope variables so a spacing token can't be used as a colour. Styles still exist for effects and composite type.</p></div></details>
+<details><summary>Prototyping</summary><div class="in"><p>Connections with triggers (on tap, on drag, while hovering, after delay, key press) and actions (navigate, open overlay, swap, scroll to, back). <b>Smart animate</b> between matching layers. Interactive components (hover/press inside a component). Variables + conditionals for logic (e.g. a counter, a cart). For complex interaction (haptics, sensors) use ProtoPie — as you did.</p></div></details>
+<details><summary>Dev Mode &amp; handoff</summary><div class="in"><p>Dev Mode shows developers measurements, CSS/iOS/Android code snippets, variables/tokens used, and assets to export. Mark frames "Ready for dev". Add annotations (behaviour, edge cases, accessibility notes like focus order and alt text). Link components to code (Code Connect) in mature systems. Good handoff = fewer questions later.</p></div></details>
+<details><summary>AI features in Figma</summary><div class="in"><p>Figma has been adding AI features (e.g. generating first drafts, renaming layers, generating prototypes/code with Figma Make). Features and names change fast — open Figma's release notes before an interview and try the current ones once, so you can talk about them from experience.</p></div></details>
+
+<h3>Interaction &amp; motion basics</h3>
+<ul>
+<li><b>Purpose:</b> motion should explain (where did it come from/go?), give feedback (button pressed), or show status (loading). Not decoration.</li>
+<li><b>Duration:</b> micro-interactions 100–200 ms; larger transitions 200–400 ms. Exits a bit faster than entrances.</li>
+<li><b>Easing:</b> ease-out for things entering, ease-in for leaving, ease-in-out for moving. Avoid linear for UI.</li>
+<li><b>Respect <code>prefers-reduced-motion</code></b>; avoid flashing more than 3 times per second (WCAG 2.3.1) — relevant for your flashing red border in PolsSignaal!</li>
+<li><b>Feedback within 100 ms</b> feels instant; under ~1 s keeps the flow; beyond that, show progress.</li>
+</ul>
+
+<h3>Responsive design</h3>
+<ul>
+<li>Mobile-first: design the smallest screen first, then add.</li>
+<li>Common breakpoints: ~360–480 (phone), 768 (tablet), 1024–1280 (laptop), 1440+ (desktop). Base breakpoints on content, not devices.</li>
+<li>Fluid type and spacing (CSS <code>clamp()</code>), flexible images, content reflow at 320 px wide without horizontal scrolling (WCAG 1.4.10).</li>
+<li>Touch targets 44×44 pt (iOS) / 48×48 dp (Android).</li>
+<li>Show in your portfolio how one screen adapts at 2–3 sizes.</li>
+</ul>
+
+<h3>Accessibility checklist (designer's version)</h3>
+<ul class="check" data-checklist="a11y">
+<li><label><input type="checkbox"><span>Text contrast 4.5:1, UI/graphics 3:1</span></label></li>
+<li><label><input type="checkbox"><span>Colour is never the only signal (add icon, text, pattern)</span></label></li>
+<li><label><input type="checkbox"><span>Visible focus state on every interactive element, not hidden by sticky elements</span></label></li>
+<li><label><input type="checkbox"><span>Logical focus and reading order annotated for devs</span></label></li>
+<li><label><input type="checkbox"><span>Targets at least 24×24 px (aim 44×44)</span></label></li>
+<li><label><input type="checkbox"><span>Every form field has a visible label (placeholder is not a label)</span></label></li>
+<li><label><input type="checkbox"><span>Error messages say what's wrong and how to fix it, near the field</span></label></li>
+<li><label><input type="checkbox"><span>Headings structure (H1–H3) and landmarks annotated</span></label></li>
+<li><label><input type="checkbox"><span>Alt text written for meaningful images; decorative ones marked</span></label></li>
+<li><label><input type="checkbox"><span>Works at 200% zoom and 320 px width</span></label></li>
+<li><label><input type="checkbox"><span>No drag-only or gesture-only actions</span></label></li>
+<li><label><input type="checkbox"><span>Video has captions; audio has transcripts</span></label></li>
+<li><label><input type="checkbox"><span>No flashing &gt; 3 times/second; reduced-motion version</span></label></li>
+<li><label><input type="checkbox"><span>Plain language (B1 level for Dutch public services)</span></label></li>
+<li><label><input type="checkbox"><span>Tested with keyboard only and a screen reader (VoiceOver/NVDA)</span></label></li>
+</ul>
+<p class="small">Tick these on your own portfolio site as a practice audit. Your ticks are saved.</p>
+
+<div class="quiz" data-quiz="q3"></div>
+</section>
+
+<!-- ============ 4 LAWS ============ -->
+<section class="chap" id="s4" data-title="Laws &amp; heuristics">
+<span class="eyebrow">Section 4</span>
+<h2>Laws &amp; heuristics</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s4"> I've studied this section</label>
+<p class="lede">Tap a card to flip it. Try to say the definition <i>and</i> a design example out loud before you flip. Mark the ones you know; practise only the rest.</p>
+<div class="fc-tools">
+  <button class="btn" data-fc-filter="all">All</button>
+  <button class="btn" data-fc-filter="Nielsen">Nielsen's 10</button>
+  <button class="btn" data-fc-filter="Law">UX laws</button>
+  <button class="btn" data-fc-filter="Psychology">Psychology</button>
+  <button class="btn" data-fc-shuffle>Shuffle</button>
+  <button class="btn" data-fc-flipall>Flip all</button>
+  <button class="btn" data-fc-hideknown>Hide known</button>
+  <span class="small" id="fc-count"></span>
+</div>
+<div class="fc-grid" id="fc-grid"></div>
+<div class="note" style="margin-top:22px"><b>How to use a law in an interview.</b> Don't recite it — apply it: "I made the swipe area cover the whole watch screen. That's Fitts's law: a bigger target close to where the thumb already is means fewer mis-taps under time pressure." Your PolsSignaal and Antea case studies already do this — keep that habit.</div>
+<p class="small">Mostly from Jakob Nielsen's <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">10 Usability Heuristics</a> (NN/g) and Jon Yablonski's <a href="https://lawsofux.com" target="_blank" rel="noopener">Laws of UX</a>.</p>
+</section>
+
+<!-- ============ 5 AI ============ -->
+<section class="chap" id="s5" data-title="Winning in the AI era">
+<span class="eyebrow">Section 5</span>
+<h2>Winning as a designer in the AI era</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s5"> I've studied this section</label>
+<p class="lede">AI makes <i>making</i> cheaper. It doesn't make <i>knowing what to make</i> cheaper. Position yourself on the side of judgement: research, framing, facilitation, accessibility — the things your portfolio already shows.</p>
+
+<h3>What AI is taking over (or speeding up)</h3>
+<div class="tbl"><table>
+<tr><th>Task</th><th>What AI does now</th><th>What still needs you</th></tr>
+<tr><td>First-draft UI &amp; wireframes</td><td>Generates screens and layouts from a prompt</td><td>Choosing the right flow; consistency with the design system; edge cases</td></tr>
+<tr><td>Prototypes &amp; code</td><td>Turns designs/prompts into working front-end prototypes</td><td>Deciding what to test; quality, accessibility, real data</td></tr>
+<tr><td>Research admin</td><td>Transcription, translation, tagging, first-pass clustering, summaries</td><td>Asking good questions; noticing what's <i>not</i> said; judging what matters</td></tr>
+<tr><td>Copy variants</td><td>Microcopy, error messages, translations</td><td>Tone of voice, plain language, cultural fit (u/jij!)</td></tr>
+<tr><td>Assets</td><td>Images, icons, illustrations, placeholder content</td><td>Brand fit, rights, representation</td></tr>
+<tr><td>Accessibility checks</td><td>Automated scans catch some issues (contrast, missing labels)</td><td>Most WCAG criteria need human judgement; testing with disabled users</td></tr>
+</table></div>
+
+<h3>Skills that grow in value</h3>
+<div class="cards">
+  <div class="card"><h5>User research</h5><p>Real contact with real people. AI can summarise interviews; it can't sit next to Laurens and notice he hesitates.</p></div>
+  <div class="card"><h5>Problem framing</h5><p>Your Antea lesson: "the most important UX decision was finding and scoping the right problem." That <i>is</i> the AI-era skill.</p></div>
+  <div class="card"><h5>Facilitation</h5><p>Running co-creation, aligning stakeholders, getting a group to a decision. Very Dutch, very human.</p></div>
+  <div class="card"><h5>Systems thinking</h5><p>Design systems, service design, seeing how a touchpoint fits a whole journey (PolsSignaal + NS app).</p></div>
+  <div class="card"><h5>Content &amp; language</h5><p>Plain language, information architecture, tone. Three languages are an edge.</p></div>
+  <div class="card"><h5>Accessibility</h5><p>Now legally required, poorly understood by AI tools, and badly needed (61% of big web shops fail).</p></div>
+  <div class="card"><h5>Designing AI features</h5><p>Chat assistants, recommendations, summaries — they need trust, explainability and error design.</p></div>
+  <div class="card"><h5>Technical fluency</h5><p>Your HTML/CSS/JS lets you prototype with AI coding tools and speak with developers.</p></div>
+</div>
+
+<h3>How to design AI features</h3>
+<p>Two good references: Google's <a href="https://pair.withgoogle.com/guidebook" target="_blank" rel="noopener">People + AI Guidebook</a> and Microsoft's <a href="https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/" target="_blank" rel="noopener">Guidelines for Human-AI Interaction</a> (18 guidelines). The core ideas:</p>
+<details><summary>1. Set the right expectations<span class="sub">Trust starts before first use</span></summary><div class="in"><ul><li>Say clearly what the AI can and can't do ("I can answer questions about your policy, not file a claim").</li><li>Label AI-generated content and tell people when they're talking to an AI (also an EU AI Act transparency rule).</li><li>Give example prompts / starting points instead of an empty box.</li></ul></div></details>
+<details><summary>2. Explain and show your sources<span class="sub">Explainability</span></summary><div class="in"><ul><li>Show <i>why</i>: "Recommended because you exercised in the morning last week."</li><li>Cite sources and link to them so people can verify.</li><li>Show uncertainty honestly ("I'm not sure — check with…"); avoid fake precision.</li></ul></div></details>
+<details><summary>3. Keep the human in control<span class="sub">Calibrated trust</span></summary><div class="in"><ul><li>Easy to edit, undo, regenerate, dismiss.</li><li>Ask for confirmation before high-impact actions (payments, sending, deleting).</li><li>Offer a clear route to a human (especially in insurance, healthcare, government).</li><li>Don't over-automate: the user should understand what happened.</li></ul></div></details>
+<details><summary>4. Design the error states<span class="sub">AI will be wrong — plan for it</span></summary><div class="in"><ul><li><b>No answer:</b> say so and offer next steps, never a dead end.</li><li><b>Wrong answer:</b> make it easy to report ("This isn't right") and correct.</li><li><b>Slow answer:</b> show progress / streaming; let people cancel.</li><li><b>Misunderstood input:</b> show how the input was interpreted ("Searching for trains to Arnhem Centraal, tomorrow 08:00").</li><li><b>Harmful/unsafe requests:</b> polite refusal with an alternative.</li></ul></div></details>
+<details><summary>5. Learn from feedback, respect privacy<span class="sub">Over time</span></summary><div class="in"><ul><li>Thumbs up/down with an optional reason; show that feedback is used.</li><li>Explain what data is used and let users opt out (GDPR/AVG).</li><li>Measure: task success with and without AI, correction rate, trust (survey), fallback-to-human rate.</li></ul></div></details>
+<div class="note"><b>Practice idea:</b> add an AI layer to PolsSignaal in a "what's next" section — e.g. an assistant that suggests an alternative route when a train is cancelled. Design the confidence indicator, the "why" explanation and the "no alternative found" state. That's a portfolio-ready AI-feature exercise.</div>
+
+<h3>Tools worth knowing</h3>
+<p class="small">Tools change monthly. Know the categories and have tried one in each; don't claim expertise you don't have.</p>
+<div class="cards">
+  <div class="card"><h5>Design</h5><ul><li>Figma (+ its AI features, Figma Make)</li><li>ProtoPie (advanced interaction)</li><li>Framer (sites)</li></ul></div>
+  <div class="card"><h5>AI prototyping</h5><ul><li>Prompt-to-app tools (e.g. v0, Lovable, Bolt)</li><li>AI coding editors (e.g. Cursor, Claude Code)</li></ul></div>
+  <div class="card"><h5>Research</h5><ul><li>Dovetail, Condens (repositories + AI tagging)</li><li>Maze, Lyssna (remote testing)</li><li>Optimal Workshop (card sort, tree test)</li></ul></div>
+  <div class="card"><h5>Collaboration</h5><ul><li>Miro / FigJam (+ AI clustering)</li><li>Notion, Confluence, Jira</li></ul></div>
+  <div class="card"><h5>Accessibility</h5><ul><li>Stark (Figma)</li><li>axe DevTools, WAVE, Lighthouse</li><li>VoiceOver / NVDA screen readers</li></ul></div>
+  <div class="card"><h5>General assistants</h5><ul><li>ChatGPT, Claude, Gemini, Copilot</li><li>Use for: interview guides, synthesis drafts, copy variants, critique</li></ul></div>
+</div>
+<details><summary>Your honest answer to "How do you use AI?"</summary><div class="in"><p>"I use AI as an assistant, not as the designer. For example: to draft an interview guide that I then rewrite, to transcribe and do a first clustering of interview notes — which I always check against the raw data — and to generate copy variants. I don't let it make research conclusions, because it misses context and tends to sound confident when it's wrong. I'm also interested in <i>designing</i> AI features: how you build trust, show sources and design the error states."</p></div></details>
+
+<h3>Your 90-day plan</h3>
+<p>Roughly 6–8 hours per week next to applying. Tick items as you go — saved in this browser.</p>
+<h4>Days 1–30 · Sharpen the portfolio</h4>
+<ul class="check" data-checklist="plan1">
+<li><label><input type="checkbox"><span>Apply the top-5 portfolio fixes from section 6</span></label></li>
+<li><label><input type="checkbox"><span>Run a small test of PolsSignaal (3–5 people, ideally deaf or hard-of-hearing)</span></label></li>
+<li><label><input type="checkbox"><span>Write a 10-minute presentation version of Antea + PolsSignaal (section 7)</span></label></li>
+<li><label><input type="checkbox"><span>Do a WCAG 2.2 audit of your own portfolio site and fix issues</span></label></li>
+<li><label><input type="checkbox"><span>Update CV keywords per vacancy type; LinkedIn headline "UX/UI Designer · Research · Accessibility"</span></label></li>
+</ul>
+<h4>Days 31–60 · Grow one AI-era skill</h4>
+<ul class="check" data-checklist="plan2">
+<li><label><input type="checkbox"><span>Build one small design system in Figma with variables + light/dark modes</span></label></li>
+<li><label><input type="checkbox"><span>Design one AI feature end-to-end (trust, sources, error states) as a mini case</span></label></li>
+<li><label><input type="checkbox"><span>Build a coded prototype with an AI coding tool; reflect on what it got wrong</span></label></li>
+<li><label><input type="checkbox"><span>Read the Google PAIR Guidebook + Microsoft HAX guidelines</span></label></li>
+<li><label><input type="checkbox"><span>Do 4 coffee chats with designers (1 agency, 1 bank/insurer, 1 government, 1 scale-up)</span></label></li>
+</ul>
+<h4>Days 61–90 · Show it and practise</h4>
+<ul class="check" data-checklist="plan3">
+<li><label><input type="checkbox"><span>Publish the AI-feature mini case on your portfolio</span></label></li>
+<li><label><input type="checkbox"><span>Write 2 short LinkedIn posts about what you learned (in Dutch and English)</span></label></li>
+<li><label><input type="checkbox"><span>Do 2 timed practice design challenges (45 min each)</span></label></li>
+<li><label><input type="checkbox"><span>Mock interview with a friend/mentor using section 7 questions</span></label></li>
+<li><label><input type="checkbox"><span>Score 18/20+ on the self-test in section 8</span></label></li>
+</ul>
+
+<div class="quiz" data-quiz="q5"></div>
+
+<h4>Sources checked (27 Nov 2026)</h4>
+<ul class="sources">
+<li>NN/g, <a href="https://www.nngroup.com/articles/state-of-ux-2026/" target="_blank" rel="noopener">State of UX in 2026</a> and <a href="https://www.nngroup.com/articles/ai-in-ux-survey-26/" target="_blank" rel="noopener">AI in UX survey 2026</a> (521 practitioners) — via summaries.</li>
+<li>Figma's <i>State of the Designer 2026</i> (906 designers) reportedly found 91% say AI tools improve their designs and 89% work faster — reported second-hand; I didn't read the original.</li>
+<li><a href="https://pair.withgoogle.com/guidebook" target="_blank" rel="noopener">Google PAIR Guidebook</a>; <a href="https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/" target="_blank" rel="noopener">Microsoft HAX Toolkit</a>.</li>
+</ul>
+</section>
+
+<!-- ============ 6 PORTFOLIO ============ -->
+<section class="chap" id="s6" data-title="Your portfolio">
+<span class="eyebrow">Section 6</span>
+<h2>Advice on your own portfolio</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s6"> I've studied this section</label>
+<p class="lede">I read all four case studies (NL and EN), Home and About me as they are on your <code>main</code> branch today. Overall: strong, honest, process-rich work. What a Dutch hiring manager will miss is mostly <b>evidence and your own role</b>.</p>
+
+<h3>What's already strong</h3>
+<div class="cards">
+  <div class="card"><h5>"In short" boxes</h5><p>Problem / What I did / Result at the top of every case. Busy reviewers love this. Keep it.</p></div>
+  <div class="card"><h5>Reasons behind choices</h5><p>"Why: …" for every method at Antea; theory (Sweller, NN/g day-0 calls, Fitts-style reasoning) applied, not just listed.</p></div>
+  <div class="card"><h5>Honesty</h5><p>You say your sample was small, what you'd do with more time, and what failed (PDF buttons). Dutch reviewers trust this.</p></div>
+  <div class="card"><h5>Range</h5><p>Corporate service design, smartwatch UI, 65+ app, physical/Arduino for kids. Four contexts, four methods.</p></div>
+  <div class="card"><h5>UI detail (PolsSignaal)</h5><p>States, haptic escalation table, watchOS short/long look, 44 pt targets, NS design system. Shows craft.</p></div>
+  <div class="card"><h5>Personality</h5><p>The About page's question cards and the "first understand the right question" quote make you memorable.</p></div>
+</div>
+
+<h3>What a Dutch hiring manager will look for — and miss</h3>
+<div class="tbl"><table>
+<tr><th>They look for</th><th>Antea</th><th>PolsSignaal</th><th>VGZ</th><th>Bakkerij</th></tr>
+<tr><td>Outcomes / metrics</td><td>Partly (±25 min baseline, "10 min" goal; questionnaire scores not shown)</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Your role vs. team</td><td>Clear (solo)</td><td>Clear (solo)</td><td><b>Unclear</b> — "we" throughout, team of 5</td><td><b>Unclear</b> — "we", team of 3</td></tr>
+<tr><td>Constraints</td><td>Good (no budget → PDF, time)</td><td>Partly (watchOS)</td><td>Good (regulation, no medical terms)</td><td>Partly (space)</td></tr>
+<tr><td>Iterations / what failed</td><td>Good (flyer → pack, PDF viewer issue)</td><td>Good (4 sketches per step)</td><td>Weak</td><td>Partly (glove → Belly)</td></tr>
+<tr><td>Testing evidence</td><td>Yes, 2 testers</td><td><b>None with users</b></td><td>Existing app tested; concept not</td><td>Lo-fi only</td></tr>
+</table></div>
+
+<h3>Prioritised improvements per case study</h3>
+<p><span class="prio">P1</span>do first (biggest impact) · <span class="prio p2">P2</span>next · <span class="prio p3">P3</span>if time</p>
+
+<details open><summary>Antea Group — your flagship<span class="sub">Strongest case. Make it skimmable and add proof.</span></summary><div class="in">
+<ul style="list-style:none;padding:0">
+<li><span class="prio">P1</span><b>Show the questionnaire results.</b> Testers rated clarity, ease of use, added value, amount of information and feeling — put those scores in a small table. Numbers from 2 people are still evidence, as long as you label them as indicative.</li>
+<li><span class="prio">P1</span><b>Show before → after.</b> Two or three screens of the mid-fi or test version next to the final one (roles page with examples, page numbers, "previous/next" labels). Iteration you can <i>see</i> is far more convincing than iteration you describe.</li>
+<li><span class="prio">P1</span><b>Align the Home card with the case.</b> The Home page card (NL and EN) still says "How do you support both the facilitator and the participants…" while the case's refined question is about preparing participants. Use the refined question — it shows the reframing, which is your best story.</li>
+<li><span class="prio p2">P2</span><b>Add an impact line.</b> E.g. "If onboarding drops from ±25 to ±10 minutes, a 6-person session wins back ~90 person-minutes" — clearly labelled as an expected effect, not measured.</li>
+<li><span class="prio p2">P2</span><b>What did Antea do with it?</b> A one-line quote from your supervisor or a note like "being used in the next Design Spurt" (only if true).</li>
+<li><span class="prio p3">P3</span><b>Add a reading path.</b> It's long (~3,000 words). Add jump links (Discover · Define · Develop · Deliver) under the "In short" box.</li>
+</ul></div></details>
+
+<details open><summary>PolsSignaal NS — great craft, missing validation<span class="sub">The biggest gap in the whole portfolio.</span></summary><div class="in">
+<ul style="list-style:none;padding:0">
+<li><span class="prio">P1</span><b>Test it with real users.</b> An accessibility case without testing by the people it's for is the first thing an accessibility-aware reviewer will notice. Even 3–5 sessions with deaf or hard-of-hearing people (reach out via Dovenschap, a sign-language school, HAN, or social media) — measure: do they notice the alert, how fast, do they understand "Track change" + number, is the escalating vibration acceptable? Add a "Test" section with findings and changes.</li>
+<li><span class="prio">P1</span><b>Fix NL/EN parity.</b> The Dutch page ends with "Wat ik heb geleerd" and "a next step is testing with deaf and hard-of-hearing travellers on a real station". The English page doesn't have that reflection block. Add it — it shows self-awareness.</li>
+<li><span class="prio p2">P2</span><b>Strengthen the research.</b> Research cites one Australian news article (QUT) and a product blog (Bellman). Add Dutch context: NS's own accessibility information, Dutch deaf-community sources, or one interview. Label "Fatima" as a scenario persona, not a research participant.</li>
+<li><span class="prio p2">P2</span><b>Check your own accessibility claims.</b> The status uses yellow / red / green borders — add a sentence on colour-blind users (you already have icons and text, say so). The "red border blinks fast" phase: confirm it stays under 3 flashes per second (WCAG 2.3.1) and mention it.</li>
+<li><span class="prio p3">P3</span><b>Name trade-offs.</b> Battery impact, notification fatigue, what if the watch isn't paired. One short "Risks &amp; open questions" block.</li>
+</ul></div></details>
+
+<details><summary>VGZ Soepel &amp; Sterk Coach — show <i>your</i> part<span class="sub">Good research story; the reviewer can't see what you did.</span></summary><div class="in">
+<ul style="list-style:none;padding:0">
+<li><span class="prio">P1</span><b>Add a "My role" box.</b> Team of 5 students + VGZ design team. Write 3 bullets of what <i>you</i> personally did ("I led the IA analysis", "I ran 3 of the 8 interviews", "I designed the progress screen"). Then switch to "I" where it was you.</li>
+<li><span class="prio">P1</span><b>Add numbers.</b> How many interviews? How many people tested the existing app? Sample sizes make research credible.</li>
+<li><span class="prio p2">P2</span><b>Show the final design properly.</b> Currently one mockup. Show 3–4 key screens with annotations: font size, contrast, tap size, plain language — the concrete 65+ accessibility decisions. That turns "user-friendly" from a claim into evidence.</li>
+<li><span class="prio p2">P2</span><b>Connect business goals to design decisions.</b> You list goals (measure effectiveness, avoid medical terms…). Show one design choice per goal.</li>
+<li><span class="prio p3">P3</span><b>Validation &amp; next steps.</b> "Result &amp; Impact" lists qualities but no test of the concept. Say whether the concept was tested or presented to VGZ, what they said, and what you'd test next (e.g. a 2-week diary study).</li>
+</ul></div></details>
+
+<details><summary>Bakkerijmuseum Hattem — charming, lowest priority<span class="sub">Unique physical/Arduino angle; thin on evidence.</span></summary><div class="in">
+<ul style="list-style:none;padding:0">
+<li><span class="prio p2">P2</span><b>"My role" box</b> (team of 3), same as VGZ. Did you build the Arduino part? Draw Belly? Say so.</li>
+<li><span class="prio p2">P2</span><b>Show what you learned from children.</b> Even small reactions from the lo-fi checks ("Children understood Belly's task without help in 4 of 5 cases") or photos/video of the prototype in use.</li>
+<li><span class="prio p3">P3</span><b>Explain why Belly replaced the glove</b> with evidence (what did children say/do?).</li>
+<li><span class="prio p3">P3</span><b>Consider a shorter format.</b> Make it a compact case (one screen) so reviewers spend their time on Antea and PolsSignaal.</li>
+</ul></div></details>
+
+<details><summary>Home, About &amp; general<span class="sub">Small things that add up</span></summary><div class="in">
+<ul>
+<li><b>One outcome per project card</b> on Home, e.g. "Tested with 2 participants · delivered to Antea Group".</li>
+<li><b>Consistent positioning.</b> Home says "UX/UI and product designer"; elsewhere "UX/UI Designer". Pick one headline and use it on LinkedIn and CV too.</li>
+<li><b>Availability &amp; region</b> on About or contact: "Available now · based in [region] · open to hybrid". Recruiters filter on this.</li>
+<li><b>Order of cases</b>: Antea → PolsSignaal → VGZ → Bakkerij is right. Keep your strongest first.</li>
+<li><b>Accessibility of the portfolio itself.</b> An accessibility-minded designer will be judged on her own site: check contrast, alt text (some images have empty alt — fine if decorative), focus states and keyboard navigation.</li>
+<li><b>Your story is a strength.</b> The Home "About me" paragraph (learning to read a new environment, the unwritten rules) is a great hook — use it as your interview opening too.</li>
+</ul></div></details>
+
+<div class="note"><b>Top 5, in order:</b> (1) test PolsSignaal with real users and add the reflection to the English version; (2) "My role" boxes + numbers in VGZ and Bakkerijmuseum; (3) Antea: questionnaire scores + before/after screens + align the Home card; (4) VGZ: annotated final screens linked to 65+ needs and business goals; (5) one outcome line per project card on Home.</div>
+</section>
+
+<!-- ============ 7 INTERVIEW ============ -->
+<section class="chap" id="s7" data-title="Interview preparation">
+<span class="eyebrow">Section 7</span>
+<h2>Interview preparation</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s7"> I've studied this section</label>
+<p class="lede">Dutch interviews are usually friendly, direct and practical. They want to know three things: can you do the work, can you explain your thinking, and will the team enjoy working with you.</p>
+
+<h3>The typical Dutch hiring process</h3>
+<ol class="steps">
+<li><b>Application: CV + motivation letter + portfolio link</b>A short sollicitatiebrief (½–1 page) is still common in NL, especially in government and insurers. Make it specific: why <i>them</i>, which of your projects matches their work.</li>
+<li><b>First conversation (30–60 min)</b>Often with a recruiter/HR and/or the design lead, sometimes by video. Motivation, a quick walk through your background, practicalities (hours, start date, salary indication).</li>
+<li><b>Portfolio presentation (45–90 min)</b>You present 1–2 cases to the design team (and sometimes a PO/developer). They interrupt with questions. This is the most important round.</li>
+<li><b>Design challenge</b>Either a <i>take-home</i> assignment (ask how many hours they expect — 4–8 is fair) or a <i>whiteboard/live</i> exercise of 45–60 min. They judge your process and reasoning, not polish.</li>
+<li><b>Culture fit / team round</b>Meet future colleagues, maybe lunch. Questions about collaboration, feedback, how you handle disagreement.</li>
+<li><b>Offer &amp; arbeidsvoorwaardengesprek</b>Terms conversation: salary, contract (often a 1-year contract first), hours (32/36/40), holiday days, pension, training budget, hybrid. Proeftijd: max. 1 month for contracts &gt; 6 months and &lt; 2 years; max. 2 months for 2+ years / permanent. Government and healthcare may ask for a VOG (certificate of conduct).</li>
+</ol>
+
+<h3>Presenting a case in 10 minutes</h3>
+<div class="timebar">
+  <div style="flex:1"><b>0:00</b>Hook</div>
+  <div style="flex:1.5"><b>0:30</b>Context &amp; role</div>
+  <div style="flex:2.5"><b>2:00</b>Research &amp; insight</div>
+  <div style="flex:2.5"><b>4:30</b>Key decisions</div>
+  <div style="flex:1.5"><b>7:00</b>Test &amp; result</div>
+  <div style="flex:1.5"><b>8:30</b>Reflection</div>
+</div>
+<p class="small">Proportions are approximate. Practise with a timer; most people overrun on context.</p>
+<ol>
+<li><b>Hook (30 s):</b> one sentence of problem + one of result. "Antea's design sprints lost 25 minutes every session to explaining the process. I designed a 10-minute participant pack that moves that explanation to before the session."</li>
+<li><b>Context &amp; your role (1.5 min):</b> client, users, constraints (time, budget, tech), team and exactly what you did.</li>
+<li><b>Research &amp; key insight (2.5 min):</b> which methods and <i>why</i>, one or two strong findings with a quote or photo, then the insight. Show the reframe of the question.</li>
+<li><b>Key decisions (2.5 min):</b> two or three decisions, each with the alternative you rejected and why (flyer vs. pack, website vs. PDF). This is where seniors are impressed.</li>
+<li><b>Testing &amp; result (1.5 min):</b> what you tested, what broke, what you changed. Numbers if you have them.</li>
+<li><b>Reflection (1.5 min):</b> what you'd do differently; next steps. End with a sentence that links to their company.</li>
+</ol>
+<div class="note"><b>Golden rules:</b> show, don't read; one idea per slide; say "I" for your work and "we" for team work; pause for questions; bring a backup (PDF on a USB stick or laptop) in case the screen share fails.</div>
+
+<h3>34 likely questions — with answer outlines</h3>
+<p>Open a question, answer it out loud first, then compare with the outline. For behavioural questions use <b>STAR</b>: <b>S</b>ituation, <b>T</b>ask, <b>A</b>ction (most time here, "I"), <b>R</b>esult (+ what you learned).</p>
+
+<h4>About you &amp; motivation</h4>
+<div id="qa-motivation"></div>
+<h4>Process &amp; craft</h4>
+<div id="qa-process"></div>
+<h4>Behavioural (STAR)</h4>
+<div id="qa-star"></div>
+<h4>Critique &amp; design thinking on the spot</h4>
+<div id="qa-critique"></div>
+<h4>Company fit, AI &amp; practicalities</h4>
+<div id="qa-fit"></div>
+
+<h3>Questions to ask them</h3>
+<div class="cards">
+  <div class="card"><h5>The team</h5><ul><li>How is the design team organised? Who would I work with daily?</li><li>Is there a senior designer I can learn from?</li><li>How do designers and developers work together?</li></ul></div>
+  <div class="card"><h5>The work</h5><ul><li>What would my first 3 months look like?</li><li>How much user research do you do, and who does it?</li><li>Do you have a design system? How mature is it?</li><li>How do you handle accessibility?</li></ul></div>
+  <div class="card"><h5>Growth &amp; culture</h5><ul><li>How do you give feedback on design work?</li><li>Is there a training budget?</li><li>What makes someone successful in this role after a year?</li></ul></div>
+  <div class="card"><h5>Closing</h5><ul><li>Is there anything in my profile you have doubts about? (very Dutch, very effective)</li><li>What are the next steps, and when can I expect to hear from you?</li></ul></div>
+</div>
+
+<h3>Portfolio-review rehearsal checklist</h3>
+<ul class="check" data-checklist="rehearsal">
+<li><label><input type="checkbox"><span>I can tell each case in 30 seconds, 2 minutes and 10 minutes</span></label></li>
+<li><label><input type="checkbox"><span>For each case I can say exactly what I did vs. the team</span></label></li>
+<li><label><input type="checkbox"><span>I can name 2 decisions per case + the alternative I rejected</span></label></li>
+<li><label><input type="checkbox"><span>I can say what I'd do differently and why</span></label></li>
+<li><label><input type="checkbox"><span>I have numbers ready (sample sizes, test results, time)</span></label></li>
+<li><label><input type="checkbox"><span>I've practised out loud with a timer, at least twice</span></label></li>
+<li><label><input type="checkbox"><span>I've practised in both Dutch and English</span></label></li>
+<li><label><input type="checkbox"><span>I've researched the company's product and used it myself</span></label></li>
+<li><label><input type="checkbox"><span>I've picked the case that best fits their work to show first</span></label></li>
+<li><label><input type="checkbox"><span>Screen share tested; slides/PDF offline backup; Figma links open without login</span></label></li>
+<li><label><input type="checkbox"><span>3 questions for them written down</span></label></li>
+<li><label><input type="checkbox"><span>Salary range decided (see section 1)</span></label></li>
+</ul>
+
+<h3>Dutch phrases for interviews</h3>
+<p class="small">Default to <b>u</b> with recruiters and in government until they say "je" or "zeg maar je". Most design teams use <b>je</b>.</p>
+<div class="tbl"><table class="phr">
+<tr><th>Dutch</th><th>When / meaning</th></tr>
+<tr><td>Mag ik daar even over nadenken?</td><td>Buying a few seconds. Totally normal.</td></tr>
+<tr><td>Wat bedoelt u precies met…?</td><td>Clarifying a question (great in a design challenge).</td></tr>
+<tr><td>Kunt u daar een voorbeeld van geven?</td><td>When a question is vague.</td></tr>
+<tr><td>Daar heb ik nog geen ervaring mee, maar ik zou het zo aanpakken…</td><td>Honest + proactive. Better than bluffing.</td></tr>
+<tr><td>Ik heb dit samen met… gedaan; mijn rol was…</td><td>Separating your work from the team's.</td></tr>
+<tr><td>Wat ik ervan geleerd heb, is…</td><td>Ending a STAR answer.</td></tr>
+<tr><td>Ik sta open voor feedback — wat zou u anders doen?</td><td>After critique of your work.</td></tr>
+<tr><td>Hoe ziet een gemiddelde werkweek eruit?</td><td>Asking about the job.</td></tr>
+<tr><td>Wat is de salarisrange voor deze functie?</td><td>Asking salary politely.</td></tr>
+<tr><td>Ik denk aan … bruto per maand, exclusief vakantiegeld.</td><td>Stating your range.</td></tr>
+<tr><td>Wat zijn de vervolgstappen in de procedure?</td><td>Next steps.</td></tr>
+<tr><td>Wanneer kan ik een terugkoppeling verwachten?</td><td>When will I hear back?</td></tr>
+<tr><td>Bedankt voor het gesprek, ik heb er veel zin in!</td><td>Closing with enthusiasm.</td></tr>
+</table></div>
+
+<div class="quiz" data-quiz="q7"></div>
+</section>
+
+<!-- ============ 8 QUICK REVIEW ============ -->
+<section class="chap" id="s8" data-title="Quick review">
+<span class="eyebrow">Section 8</span>
+<h2>Quick review</h2>
+<label class="done-toggle"><input type="checkbox" data-done="s8"> I've studied this section</label>
+<p class="lede">The night before an interview: read this screen, then take the 20-question test.</p>
+
+<div class="cheat">
+  <div class="card"><h5>Market</h5><ul><li>Juniors: scarce, competitive</li><li>Junior ≈ €2.9–3.8k gross/mo <span class="est">est.</span></li><li>Excl. 8% vakantiegeld</li><li>Dutch = edge in gov/insurance/health</li></ul></div>
+  <div class="card"><h5>Accessibility law</h5><ul><li>EAA: since 28 Jun 2025</li><li>ACM (e-commerce), AFM (finance)</li><li>Gov: EN 301 549 → WCAG 2.1 AA</li><li>Design to WCAG 2.2 AA</li></ul></div>
+  <div class="card"><h5>WCAG numbers</h5><ul><li>Text 4.5:1 · large 3:1 · UI 3:1</li><li>Target ≥ 24×24 px (aim 44)</li><li>Reflow at 320 px · zoom 200%</li><li>≤ 3 flashes / second</li></ul></div>
+  <div class="card"><h5>Research picks</h5><ul><li>Why → interviews</li><li>Do → observation</li><li>How many → survey</li><li>Find it → tree test</li><li>Group it → card sort</li><li>Over time → diary study</li></ul></div>
+  <div class="card"><h5>Frameworks</h5><ul><li>Double Diamond: Discover · Define · Develop · Deliver</li><li>DT: Empathize · Define · Ideate · Prototype · Test</li><li>IBM Loop: Observe · Reflect · Make</li><li>Lean UX: Think · Make · Check</li></ul></div>
+  <div class="card"><h5>Metrics</h5><ul><li>SUS: 0–100, avg 68</li><li>NPS: promoters 9–10 − detractors 0–6</li><li>HEART: Happiness, Engagement, Adoption, Retention, Task success</li><li>Goals → Signals → Metrics</li></ul></div>
+  <div class="card"><h5>UI rules</h5><ul><li>8-pt spacing; internal ≤ external</li><li>Line length 45–75 chars</li><li>60-30-10 colour</li><li>Design all states (incl. empty/error)</li><li>Tokens: primitive → semantic → component</li></ul></div>
+  <div class="card"><h5>Laws</h5><ul><li>Fitts: big + close = fast</li><li>Hick: more choices = slower</li><li>Miller: chunk, don't count to 7</li><li>Jakob: use conventions</li><li>Tesler: complexity must live somewhere</li><li>Doherty: respond &lt; 400 ms</li></ul></div>
+  <div class="card"><h5>AI features</h5><ul><li>Set expectations</li><li>Explain + show sources</li><li>Human in control (edit, undo, human)</li><li>Design error states</li><li>Feedback + privacy</li></ul></div>
+  <div class="card"><h5>10-min case</h5><ul><li>Hook 0:30</li><li>Context &amp; role 1:30</li><li>Research &amp; insight 2:30</li><li>Decisions 2:30</li><li>Test &amp; result 1:30</li><li>Reflection 1:30</li></ul></div>
+  <div class="card"><h5>Your stories</h5><ul><li>Reframe: Antea (facilitator → preparation)</li><li>Craft: PolsSignaal (haptics, states)</li><li>Collaboration: VGZ (team of 5, playbacks)</li><li>Constraint: Antea PDF (no budget)</li><li>Failure: PDF buttons in some viewers</li></ul></div>
+  <div class="card"><h5>Culture</h5><ul><li>Direct feedback = about the work</li><li>Polderen: speak up <i>before</i> the decision</li><li>Flat: have an opinion, ask why</li><li>Be on time</li></ul></div>
+</div>
+
+<div class="quiz" data-quiz="final"></div>
+
+<div class="foot">Private study guide for Suzan Alkanbar · made 27 November 2026 · Not for publishing. Facts change — re-check laws, salaries and tool features before relying on them.</div>
+</section>
+
+</div>
+</main>
+</div>
+<a href="#top" class="totop" id="totop" aria-label="Back to top">↑</a>
+
+<script>
+(function(){
+"use strict";
+/* ---------- safe storage ---------- */
+var KEY="suzan-ux-refresher-v1", state={};
+function load(){try{var s=localStorage.getItem(KEY);state=s?JSON.parse(s)||{}:{};}catch(e){state={};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+load();
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e}
+
+/* ---------- TOC + progress ---------- */
+var chaps=$$("section.chap");
+$$("[data-toc]").forEach(function(ul){
+  chaps.forEach(function(s,i){
+    var li=el("li"),a=el("a",{href:"#"+s.id,"data-id":s.id});
+    a.innerHTML='<span class="n">'+(i+1)+'</span><span>'+s.getAttribute("data-title")+'</span><span class="done-dot" data-dot="'+s.id+'"></span>';
+    a.addEventListener("click",function(){var m=$("#mtoc");if(m)m.open=false;});
+    li.appendChild(a);ul.appendChild(li);
+  });
+});
+state.done=state.done||{};
+function renderProgress(){
+  var n=chaps.filter(function(s){return state.done[s.id]}).length, pct=Math.round(n/chaps.length*100)+"%";
+  ["#bar","#mbar"].forEach(function(id){var b=$(id);if(b)b.style.width=pct;});
+  var t=$("#progtxt");if(t)t.textContent=n+" of "+chaps.length+" sections done";
+  var mt=$("#mprogtxt");if(mt)mt.textContent="· "+n+"/"+chaps.length+" done";
+  $$("[data-dot]").forEach(function(d){d.classList.toggle("on",!!state.done[d.getAttribute("data-dot")])});
+}
+$$("[data-done]").forEach(function(cb){
+  var id=cb.getAttribute("data-done");cb.checked=!!state.done[id];
+  cb.addEventListener("change",function(){state.done[id]=cb.checked;save();renderProgress();});
+});
+renderProgress();
+/* active section highlight */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$(".toc a").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-id")===e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+  chaps.forEach(function(s){io.observe(s)});
+}
+var tt=$("#totop");
+window.addEventListener("scroll",function(){tt.classList.toggle("show",window.scrollY>900)},{passive:true});
+tt.addEventListener("click",function(e){e.preventDefault();window.scrollTo(0,0);});
+
+/* ---------- checklists ---------- */
+state.checks=state.checks||{};
+$$("[data-checklist]").forEach(function(ul){
+  var key=ul.getAttribute("data-checklist");
+  $$("input",ul).forEach(function(cb,i){
+    var k=key+"-"+i;cb.checked=!!state.checks[k];
+    cb.addEventListener("change",function(){state.checks[k]=cb.checked;save();});
+  });
+});
+
+/* ---------- flashcards ---------- */
+var CARDS=[
+["Nielsen","Visibility of system status","Always keep users informed about what is going on, with timely feedback.","Progress bar on upload; PolsSignaal's live status tab."],
+["Nielsen","Match between system and the real world","Speak the users' language and follow real-world conventions.","\"Spoor 7\" instead of a platform code; a bin icon for delete."],
+["Nielsen","User control and freedom","Give a clearly marked \"emergency exit\": undo, redo, cancel.","Undo after deleting an email; a back button in every step."],
+["Nielsen","Consistency and standards","Don't make users wonder whether different words or actions mean the same thing. Follow platform conventions.","Same button style for primary actions everywhere; VGZ's mixed u/jij broke this."],
+["Nielsen","Error prevention","Better than good error messages: prevent problems from happening.","Date pickers instead of free text; confirm before deleting."],
+["Nielsen","Recognition rather than recall","Make options visible; don't make users remember information.","Recently searched stations; visible menu instead of hidden gestures."],
+["Nielsen","Flexibility and efficiency of use","Shortcuts for experts that novices don't see; allow personalisation.","Keyboard shortcuts; saved journeys. Antea's pack: extra info only on click."],
+["Nielsen","Aesthetic and minimalist design","Every extra unit of information competes with the relevant units.","Watch screen shows only \"Track change\" first, then the number."],
+["Nielsen","Help users recognise, diagnose and recover from errors","Plain-language error messages that say the problem and suggest a solution.","\"Postcode should look like 1234 AB\" instead of \"Invalid input\"."],
+["Nielsen","Help and documentation","Ideally not needed, but if so: easy to search, focused on the task, concrete steps.","Contextual tooltips; a short FAQ next to a form."],
+["Law","Fitts's law","Time to reach a target depends on its distance and size. Bigger and closer = faster.","Full-width buttons on mobile; PolsSignaal's whole-screen swipe."],
+["Law","Hick's law","Decision time grows with the number and complexity of choices.","Limit menu options; highlight a recommended choice; progressive steps."],
+["Law","Miller's law","Working memory holds about 7 (±2) items — newer research says closer to 4. The lesson: chunk information.","Phone numbers in groups; short pages in the Antea pack. Not a rule for menu length!"],
+["Law","Jakob's law","Users spend most time on other sites, so they expect yours to work the same way.","Logo top-left links home; cart icon top-right."],
+["Law","Tesler's law (conservation of complexity)","Every system has complexity that can't be removed — only moved. Someone (user or system) must handle it.","Auto-detecting the journey from the NS app moves complexity away from the traveller."],
+["Law","Doherty threshold","Productivity soars when the system responds in under ~400 ms.","Optimistic UI, skeleton screens, instant feedback on tap."],
+["Law","Postel's law","Be liberal in what you accept, conservative in what you send.","Accept \"06-12345678\", \"0612345678\" and \"+31 6…\" in a phone field."],
+["Law","Pareto principle (80/20)","Roughly 80% of effects come from 20% of causes.","Focus design effort on the few tasks most users do."],
+["Law","Occam's razor","Among solutions that work equally well, pick the one with the fewest assumptions/elements.","Remove a feature or field that doesn't serve the goal."],
+["Law","Parkinson's law","Work expands to fill the time available.","Timeboxing in the Design Spurt; autofill to make forms faster than expected."],
+["Psychology","Cognitive load","Mental effort to use a design. Intrinsic (the task itself), extraneous (caused by bad design — reduce it!), germane (learning).","Sweller (1988) in your Antea case: short pages, extra info on demand."],
+["Psychology","Progressive disclosure","Show only what's needed now; reveal advanced or extra details later.","\"Show more\" links; watchOS short look → long look."],
+["Psychology","Aesthetic-usability effect","People perceive attractive designs as easier to use — and forgive small issues.","Why polish matters, and why you must test, not ask \"do you like it?\"."],
+["Psychology","Peak-end rule","People judge an experience mostly by its peak and its end, not the average.","A satisfying confirmation screen; PolsSignaal's green check \"Confirmed\"."],
+["Psychology","Serial position effect","People remember the first and last items in a list best.","Put key nav items at the start and end; important info at the start of a page."],
+["Psychology","Von Restorff (isolation) effect","The item that differs from the rest is remembered.","One accent-coloured primary button — but never rely on colour only."],
+["Psychology","Zeigarnik effect","People remember unfinished tasks better than finished ones.","Profile completion bars; \"3 of 5 steps done\"."],
+["Psychology","Goal-gradient effect","Motivation increases as people get closer to a goal.","Progress indicators in onboarding; VGZ's visible progress."],
+["Psychology","Mental model","What users believe about how a system works, based on experience.","Card sorting reveals mental models; design to match them."],
+["Psychology","Choice overload / paradox of choice","Too many options lead to anxiety and no decision.","Curated programmes in the VGZ app instead of a long list."]
+];
+state.known=state.known||{};
+var grid=$("#fc-grid"),filter="all",hideKnown=false,order=CARDS.map(function(_,i){return i});
+function renderCards(){
+  grid.innerHTML="";var shown=0;
+  order.forEach(function(i){
+    var c=CARDS[i];
+    if(filter!=="all"&&c[0]!==filter)return;
+    if(hideKnown&&state.known[i])return;
+    shown++;
+    var b=el("button",{class:"fc",type:"button","aria-pressed":"false"});
+    b.innerHTML='<span class="tag">'+(c[0]==="Nielsen"?"Nielsen heuristic":c[0]==="Law"?"UX law":"Psychology")+(state.known[i]?" · known ✓":"")+'</span><span class="front">'+c[1]+'</span><span class="back">'+c[2]+'<b>Example</b>'+c[3]+'</span><span class="hint">Tap to flip</span>';
+    b.addEventListener("click",function(){var f=b.classList.toggle("flipped");b.setAttribute("aria-pressed",f?"true":"false");});
+    var wrap=el("div");wrap.style.display="flex";wrap.style.flexDirection="column";wrap.style.gap="6px";
+    var k=el("button",{class:"btn",type:"button"},state.known[i]?"Mark as not known":"I know this");
+    k.style.alignSelf="flex-start";k.style.fontSize="13px";k.style.padding="5px 12px";
+    k.addEventListener("click",function(){state.known[i]=!state.known[i];save();renderCards();});
+    wrap.appendChild(b);wrap.appendChild(k);grid.appendChild(wrap);
+  });
+  var kn=Object.keys(state.known).filter(function(k){return state.known[k]}).length;
+  $("#fc-count").textContent=shown+" shown · "+kn+" of "+CARDS.length+" known";
+}
+$$("[data-fc-filter]").forEach(function(b){b.addEventListener("click",function(){filter=b.getAttribute("data-fc-filter");renderCards();})});
+$("[data-fc-shuffle]").addEventListener("click",function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}renderCards();});
+$("[data-fc-flipall]").addEventListener("click",function(){var cs=$$(".fc",grid),any=cs.some(function(c){return !c.classList.contains("flipped")});cs.forEach(function(c){c.classList.toggle("flipped",any)});});
+$("[data-fc-hideknown]").addEventListener("click",function(){hideKnown=!hideKnown;this.textContent=hideKnown?"Show known":"Hide known";renderCards();});
+renderCards();
+
+/* ---------- quizzes ---------- */
+/* [question, [options], correctIndex, explanation] */
+var QUIZ={
+q1:{t:"Self-check: the market",q:[
+["Since when does the European Accessibility Act apply in the Netherlands?",["1 January 2024","28 June 2025","1 July 2018","1 October 2026"],1,"28 June 2025. 1 July 2018 is the start of the government-only decree; 1 Oct 2026 is the new model accessibility statement."],
+["Which regulator checks digital accessibility of Dutch web shops?",["AFM","Autoriteit Persoonsgegevens","ACM","Logius"],2,"The ACM supervises e-commerce and electronic communications. The AFM covers online financial services."],
+["A Dutch salary of \"€3.400 bruto per maand\" usually means…",["Net pay after tax","Gross monthly pay, excluding 8% holiday pay","Gross pay including holiday pay","Pay for a 32-hour week"],1,"Dutch salaries are quoted gross per month; vakantiegeld (8%) comes on top, usually paid in May."],
+["In a Dutch team you disagree with a design direction. The most effective move is…",["Stay quiet and see what happens","Raise it after the decision is made","Share your view with arguments before or during the decision meeting","Email the manager privately to overrule the team"],2,"Consensus forms early (polderen). Speak up before the decision, with arguments — that's expected, even from juniors."]
+]},
+q2:{t:"Self-check: UX fundamentals",q:[
+["You want to know if users can find \"change address\" in a new menu structure, before visual design exists. Best method?",["Open card sort","Tree test","Survey","Diary study"],1,"Tree testing checks findability in a navigation structure without UI. Card sorting helps you <i>create</i> the structure."],
+["A SUS score of 68 means…",["68% of users succeeded","Roughly average usability","Poor usability","Excellent usability"],1,"SUS is 0–100 but not a percentage; ~68 is average, 80+ is good."],
+["Which is an insight, not a finding?",["Onboarding took 25 minutes","3 of 4 people asked about their role","New participants arrive without context, so session time is spent explaining the process instead of the challenge","Participants used sticky notes"],2,"An insight explains why something happens and what it means; findings are observations."],
+["IBM's Loop consists of…",["Think, Make, Check","Observe, Reflect, Make","Discover, Define, Develop, Deliver","Map, Sketch, Decide"],1,"Observe–Reflect–Make. Think–Make–Check is Lean UX; the 4 Ds are the Double Diamond."]
+]},
+q3:{t:"Self-check: UI fundamentals",q:[
+["Minimum WCAG AA contrast for normal body text?",["3:1","4.5:1","7:1","2:1"],1,"4.5:1 for normal text; 3:1 for large text and UI components; 7:1 is AAA."],
+["In a three-layer token system, <code>color-action-primary</code> is a…",["Primitive token","Semantic token","Component token","Style"],1,"Semantic tokens describe purpose (action, error); primitives are raw values (blue-600)."],
+["Which Figma setting makes a button grow with its label text?",["Fixed width","Fill container","Hug contents","Absolute position"],2,"Hug contents sizes a frame around its children; fill container stretches to the parent."],
+["WCAG 2.2 criterion 2.5.7 Dragging Movements requires…",["Drag animations under 400 ms","A single-pointer alternative (e.g. tap buttons) for drag actions","Drag targets of 44×44 px","No drag-and-drop at all"],1,"Dragging is fine, but there must be a simple tap/click alternative."]
+]},
+q5:{t:"Self-check: the AI era",q:[
+["An AI assistant can't find an answer. The best design is…",["Show nothing","Make up the most likely answer","Say it doesn't know and offer next steps (e.g. contact a person)","Show an error code"],2,"Never a dead end and never fake confidence: be honest and give a way forward."],
+["Which skill is <i>least</i> likely to be automated soon?",["Generating copy variants","Transcribing interviews","Framing the right problem with stakeholders","Producing placeholder images"],2,"Problem framing needs context, judgement and people — exactly your Antea story."],
+["\"Explainability\" in an AI feature means…",["Writing long documentation","Showing why the AI gave this result and where it came from","Hiding the AI so it feels natural","Using a friendly avatar"],1,"Show reasons and sources so people can judge and verify."],
+["Which is a good honest answer to \"How do you use AI?\"",["\"I don't, it's cheating\"","\"AI does my research synthesis now\"","\"I use it for drafts and admin, always check against raw data, and don't let it make research conclusions\"","\"I use every tool available\""],2,"Concrete, critical and honest: AI as assistant, you as decision-maker."]
+]},
+q7:{t:"Self-check: interviews",q:[
+["In a STAR answer, where should most of your time go?",["Situation","Task","Action","Result"],2,"Action — what <i>you</i> did and why. Keep situation and task short."],
+["In a 10-minute case presentation, the most common mistake is…",["Too much time on context","Showing the result","Mentioning failures","Taking questions"],0,"Juniors overrun on context. Get to the research and decisions quickly."],
+["The legal maximum probation period (proeftijd) for a 1-year contract in NL is…",["None","1 month","2 months","6 months"],1,"1 month for contracts longer than 6 months and shorter than 2 years; 2 months for 2+ years or permanent."],
+["A strong closing question is…",["\"Do I get the job?\"","\"Is there anything in my profile you have doubts about?\"","\"How many holidays do I get?\"","\"No questions, thanks\""],1,"It invites direct feedback you can still respond to — very Dutch and effective."]
+]},
+final:{t:"20-question self-test",q:[
+["You want to understand why older adults stop using an exercise app after a few weeks. Best first method?",["A/B test","Diary study or interviews","Tree test","Heatmap"],1,"Behaviour over time + motivations → diary study / interviews."],
+["Which framework phase is about choosing ONE problem to focus on?",["Discover","Define","Develop","Deliver"],1,"Define converges the research into a problem statement."],
+["NPS is calculated as…",["Average of 0–10 scores","% promoters (9–10) − % detractors (0–6)","% promoters (7–10)","SUS × 10"],1,"Promoters minus detractors, from −100 to +100."],
+["\"Make the primary button full width at the bottom of the screen\" is mainly…",["Hick's law","Fitts's law","Miller's law","Jakob's law"],1,"Bigger and closer to the thumb = faster to hit."],
+["A menu with 25 equally weighted options will mostly suffer from…",["Hick's law","Peak-end rule","Zeigarnik effect","Doherty threshold"],0,"More options → longer decision time."],
+["Putting the logo top-left and linking it to home follows…",["Tesler's law","Jakob's law","Postel's law","Pareto"],1,"Users expect your site to work like others."],
+["Minimum target size in WCAG 2.2 AA (2.5.8)?",["16×16 px","24×24 px","44×44 px","48×48 px"],1,"24×24 CSS px (or enough spacing). 44/48 are platform recommendations."],
+["Contrast needed for a button's border or an icon (non-text)?",["3:1","4.5:1","7:1","No requirement"],0,"WCAG 1.4.11 Non-text contrast: 3:1."],
+["Status shown only with a red vs. green border fails…",["Use of colour (1.4.1)","Parsing","Focus order","Reflow"],0,"Colour may not be the only way to convey information."],
+["A cookie banner covers the focused link. Which WCAG 2.2 criterion?",["2.4.11 Focus Not Obscured","3.3.7 Redundant Entry","2.5.7 Dragging","1.4.3 Contrast"],0,"The focused item may not be completely hidden by author content."],
+["In Figma, light/dark themes are best done with…",["Duplicate pages","Variables with modes","Detached instances","Plugins only"],1,"Variable collections with modes switch values per theme."],
+["The 8-point spacing system means…",["8 spacing values only","All spacing/sizing in multiples of 8 (and 4)","8 px between all elements","8 columns"],1,"Multiples of 8 (4 for fine detail) for consistency."],
+["Reducing extraneous cognitive load means…",["Removing the task","Removing unnecessary effort caused by the design","Adding learning material","Making it more fun"],1,"Extraneous load comes from presentation — the part designers control."],
+["An AI summary may be wrong. Which pattern builds calibrated trust?",["Hide that it's AI","Show sources and let users check/correct","Always show 100% confidence","Disable feedback"],1,"Sources + correction = users trust it the right amount."],
+["Which is a FINDING (not an insight)?",["Users don't trust automatic journeys because they can't see what was linked","Onboarding took ±25 minutes","Preparation moves explanation out of session time","Social contact motivates older adults to move"],1,"A measured observation; the others interpret why."],
+["HEART's \"R\" stands for…",["Reach","Retention","Reliability","Rating"],1,"Happiness, Engagement, Adoption, Retention, Task success."],
+["Dutch government websites must publish…",["A cookie wall","A toegankelijkheidsverklaring (accessibility statement)","An NPS score","Their design system"],1,"Accessibility statement with status A–E, registered via digitoegankelijk.nl."],
+["Which organisation supervises accessibility of online banking under the EAA?",["ACM","AFM","DNB","Logius"],1,"The AFM handles online financial services."],
+["Best way to talk about a team project in an interview?",["Always say \"we\"","Always say \"I\"","Say \"we\" for the team, \"I\" for what you did, and name your role","Avoid team projects"],2,"Reviewers need to see your contribution."],
+["Your PolsSignaal case will be strongest after adding…",["More colours","Testing with deaf/hard-of-hearing users","A logo","A longer introduction"],1,"An accessibility case needs validation by the people it's for."]
+]}
+};
+state.quiz=state.quiz||{};
+$$("[data-quiz]").forEach(function(box){
+  var id=box.getAttribute("data-quiz"),Q=QUIZ[id];if(!Q)return;
+  var answers={};
+  var head=el("div",{class:"quiz-head"},'<h5>'+Q.t+'</h5><span class="score" aria-live="polite"></span>');
+  box.appendChild(head);
+  var items=el("div");box.appendChild(items);
+  var foot=el("div",{class:"quiz-foot"});
+  var reset=el("button",{class:"btn",type:"button"},"Reset quiz");
+  var res=el("span",{class:"result","aria-live":"polite"});
+  var best=el("span",{class:"small"});
+  foot.appendChild(reset);foot.appendChild(res);foot.appendChild(best);box.appendChild(foot);
+  function update(){
+    var n=Object.keys(answers).length,ok=0;for(var k in answers)if(answers[k])ok++;
+    head.querySelector(".score").textContent=ok+" correct · "+n+"/"+Q.q.length+" answered";
+    if(n===Q.q.length){
+      var msg=ok===Q.q.length?"Perfect! 🎉":ok/Q.q.length>=.75?"Well done — review the ones you missed.":"Worth another read of this section, then try again.";
+      res.textContent="Score: "+ok+"/"+Q.q.length+". "+msg;
+      if(!state.quiz[id]||ok>state.quiz[id]){state.quiz[id]=ok;save();}
+    } else res.textContent="";
+    best.textContent=state.quiz[id]!=null?"Best: "+state.quiz[id]+"/"+Q.q.length:"";
+  }
+  function build(){
+    items.innerHTML="";answers={};
+    Q.q.forEach(function(q,qi){
+      var it=el("div",{class:"qitem",role:"group"});
+      var qt=el("div",{class:"qtext",id:id+"-q"+qi},'<span class="qn">'+(qi+1)+'.</span> '+q[0]);
+      it.setAttribute("aria-labelledby",qt.id);
+      var opts=el("div",{class:"opts"});
+      var ex=el("div",{class:"expl","aria-live":"polite"},q[3]);
+      q[1].forEach(function(o,oi){
+        var b=el("button",{class:"opt",type:"button"},o);
+        if(oi===q[2])b.setAttribute("data-c","1");
+        b.addEventListener("click",function(){
+          if(qi in answers)return;
+          var right=oi===q[2];answers[qi]=right;
+          $$(".opt",opts).forEach(function(x,xi){x.disabled=true;if(xi===q[2])x.classList.add("right");});
+          if(!right)b.classList.add("wrong");
+          ex.innerHTML=(right?"<b>Correct.</b> ":"<b>Not quite.</b> ")+q[3];
+          ex.classList.add("show");update();
+        });
+        opts.appendChild(b);
+      });
+      it.appendChild(qt);it.appendChild(opts);it.appendChild(ex);items.appendChild(it);
+    });
+    update();
+  }
+  reset.addEventListener("click",build);
+  build();
+});
+
+/* ---------- interview Q&A ---------- */
+var QA={
+"qa-motivation":[
+["Tell me about yourself.","Present → past → future in 60–90 s. \"I'm a UX/UI designer, just graduated in CMD at HAN. My graduation project at Antea Group was about [one line]. What drives me is understanding why people do what they do — partly because I had to learn to read a whole new country when I came from Syria in 2015. I'm looking for a team where I can do research and design, and grow — which is why [company] appeals to me.\""],
+["Why UX/UI design?","Curiosity about behaviour → CMD → research energised you most. Give one moment: e.g. observing the Design Spurt and seeing what interviews hadn't told you."],
+["Why do you want to work here? (\"Waarom wij?\")","Three specific reasons: (1) their product/users and something you noticed using it, (2) how they work (research, design system, accessibility), (3) what you'd bring. Never generic. Mention a case that matches theirs."],
+["What are your strengths?","Pick 2–3 with proof: research &amp; triangulation (Antea), translating research into concrete design (PolsSignaal states), calm collaboration across backgrounds (VGZ team of 5 + VGZ designers), front-end knowledge."],
+["What's a weakness?","Real but not fatal + what you do about it. E.g. \"I can spend too long in research because I enjoy it. Now I timebox research and decide in advance what I need to know to make the next decision.\""],
+["Where do you see yourself in 3–5 years?","Medior designer who owns features end to end, strong in research and accessibility, maybe mentoring interns. Show ambition tied to their company, not leaving it."]
+],
+"qa-process":[
+["Walk me through your design process.","Not a framework recital. \"It depends on how open the question is. At Antea the brief was open, so I started broad: interviews, observation, desk research; then clustered into insights and chose one problem. Then co-creation, prototype, test, iterate. For PolsSignaal the problem was clearer, so I went faster into sketching four directions per interaction.\""],
+["How do you decide which research method to use?","What do I need to know (say vs. do; why vs. how many)? What's my time/budget? Who can I reach? Then combine methods to triangulate. Example: Antea — interviews told me what people said; observation showed the 25-minute onboarding."],
+["How do you handle a small sample size?","Be transparent (indicative, not representative), triangulate across methods, look for repeated patterns, and validate later with a survey or second round — exactly as your Antea reflection says."],
+["How do you design for accessibility?","From the start, not at the end: WCAG 2.2 AA (contrast, focus, target size, labels, errors), never colour-only, multiple senses (PolsSignaal: vibration + colour + text), test with keyboard/screen reader and ideally with disabled users. Mention the EAA."],
+["How do you work with developers?","Involve them early (feasibility), use components and tokens, annotate states and edge cases, use Dev Mode, stay available during build, review the build. Your HTML/CSS/JS knowledge helps you speak their language."],
+["How do you measure if a design is successful?","Define success before designing: task success, time, errors, SUS/SEQ; product metrics via HEART (Goals → Signals → Metrics). Antea example: success = onboarding shorter than the current ±25 minutes."],
+["How do you use a design system?","Start from existing components, follow tokens; if something's missing, check with the system team before inventing. PolsSignaal used NS colours and conventions."],
+["Tell me about a design decision you're proud of.","Antea: flyer got most votes, but research showed the info wouldn't fit → kept what people liked (short, digital, shareable) and turned it into an interactive pack. Shows listening + judgement."]
+],
+"qa-star":[
+["Tell me about a time you got critical feedback.","S: test of the Participant Pack. T: find improvements. A: Wies said the start button was unclear and didn't work in her viewer; you didn't defend — you tested other viewers, restyled buttons, added a note to use Acrobat. R: clearer pack; learned to test the format early."],
+["Tell me about a disagreement in a team.","Pick a real one (VGZ or Bakkerij). S/T briefly; A: you asked questions to understand the other view, brought it back to research/user evidence, proposed a quick test or a criterion; R: decision made, relationship intact. Show you can polderen."],
+["Tell me about a time something failed.","PDF buttons not working in every viewer, or not testing PolsSignaal with users. Own it, explain what you changed and what you'd do now. Dutch interviewers value honesty here."],
+["Tell me about a time you had to work under time pressure.","Antea: chose preparation over archiving because there wasn't time for both; scoped consciously and documented the second opportunity as a next step."],
+["Tell me about convincing a stakeholder.","Co-creation session at Antea: instead of convincing, you let stakeholders generate and vote, then used impact/effort to make feasibility visible. Or: refined design question explained with evidence."],
+["Tell me about working with people from different backgrounds.","Multilingual, moved countries, VGZ team + VGZ designers, Antea colleagues from data and development. Concrete: you adapted how you explained the design to Luuk (no prior knowledge) vs. Wies (developer)."],
+["Tell me about a time you took initiative.","Antea: the brief was open; you proposed and ran the observation and the co-creation session yourself. Or building your own portfolio site in code."]
+],
+"qa-critique":[
+["Critique an app you use every day.","Structure: who is it for and what's their goal → what works (and why, with a heuristic) → what doesn't (with a heuristic/law) → how you'd improve it and how you'd test that. Prepare one example (e.g. the NS app) in advance."],
+["How would you improve our product?","Be humble: \"From the outside I noticed X; I'd want to check with data and users first.\" Then one concrete idea with a reason and a way to test it. Never trash their product."],
+["Design a [thing] in 30 minutes (whiteboard).","Ask questions first (who, goal, context, constraints, success). State assumptions out loud. Sketch the main flow, not pixels. Pick one key screen to detail. Mention edge cases and accessibility. End with how you'd test. Talk while you think."],
+["Here's a screen — what would you change?","Start with what works. Then hierarchy (what's the main action?), consistency, contrast/accessibility, copy, states. Prioritise: \"The most important thing to fix is…\""],
+["How would you design for 65+ users?","From VGZ: larger text, high contrast, clear navigation, short achievable steps, personal tone, visible progress, social motivation; test with the target group; avoid jargon (and medical terms in VGZ's case)."]
+],
+"qa-fit":[
+["How do you use AI in your work?","See section 5: assistant for drafts and admin; you check everything against raw data; no AI research conclusions; interested in designing AI features (trust, sources, error states)."],
+["How do you stay up to date?","NN/g articles, Laws of UX, Figma release notes, WCAG updates, LinkedIn designers, meetups. Name one thing you learned recently and applied."],
+["How do you handle a vague brief?","Antea is the perfect example: research to find where the real problem is, then refine the design question and get agreement on it."],
+["How do you prefer to receive feedback?","Directly and specifically, ideally early and often. You ask follow-up questions to understand the reason. Fits Dutch culture."],
+["What are your salary expectations?","Give a researched range: \"Voor een junior UX-functie denk ik aan €3.200–€3.600 bruto per maand, afhankelijk van het totale pakket.\" Or ask their range first: \"Wat is de range voor deze functie?\" Adjust for government scales (ask which scale)."],
+["When can you start? / How many hours?","Be clear and honest: available from [date], prefer 36–40 hours, open to hybrid."],
+["Do you have questions for us?","Always yes. See \"Questions to ask them\" below — pick 2–3."],
+["Why should we hire you instead of a more experienced designer?","Fresh, recent methods; strong research foundation; you learn fast (new country, new language — proof); you can code; you're affordable to grow into the team's way of working; motivation for their specific domain."]
+]};
+var qn=0;
+Object.keys(QA).forEach(function(id){
+  var host=document.getElementById(id);if(!host)return;
+  QA[id].forEach(function(p){
+    qn++;var d=el("details",{class:"q"});
+    d.innerHTML='<summary><span class="qn">'+qn+'.</span>'+p[0]+'</summary><div class="in"><p>'+p[1]+'</p></div>';
+    host.appendChild(d);
+  });
+});
+
+/* ---------- print: open all details ---------- */
+var openedForPrint=[];
+window.addEventListener("beforeprint",function(){openedForPrint=$$("main details:not([open])");openedForPrint.forEach(function(d){d.open=true});});
+window.addEventListener("afterprint",function(){openedForPrint.forEach(function(d){d.open=false});openedForPrint=[];});
+})();
+</script>
+</body>
+</html>
